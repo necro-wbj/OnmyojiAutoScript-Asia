@@ -16,17 +16,19 @@ from module.base.timer import Timer
 from tasks.Component.GeneralBattle.general_battle import GeneralBattle
 from tasks.Component.GeneralBattle.config_general_battle import GreenMarkType
 from tasks.GameUi.game_ui import GameUi
-from tasks.GameUi.page import page_main, page_duel, page_shikigami_records
+from tasks.GameUi.page import page_main, page_duel, page_shikigami_records, page_onmyodo
 from tasks.Duel.config import Duel, Onmyoji
 from tasks.Duel.assets import DuelAssets
 from tasks.Component.SwitchSoul.switch_soul import SwitchSoul
+from tasks.Component.SwitchOnmyoji.switch_onmyoji import SwitchOnmyoji
+from tasks.Component.SwitchOnmyoji.config import Onmyoji as SwitchOnmyojiType
 import os
 from module.atom.image import RuleImage
 from tasks.GlobalGame.assets import GlobalGameAssets as GGA
 """ 斗技 """
 
 
-class ScriptTask(GameUi, GeneralBattle, SwitchSoul, DuelAssets):
+class ScriptTask(GameUi, GeneralBattle, SwitchSoul, DuelAssets, SwitchOnmyoji):
     battle_count = 0
     battle_win_count = 0
     battle_lose_count = 0
@@ -34,7 +36,6 @@ class ScriptTask(GameUi, GeneralBattle, SwitchSoul, DuelAssets):
     battle_win_copy=battle_win_count
     battle_lose_copy=battle_lose_count
     def run(self):
-
         current_time = datetime.now().time()
         # Asia duel time 11:00-14:00 17:00-22:00
         # 检查是否在斗技时间段
@@ -65,21 +66,7 @@ class ScriptTask(GameUi, GeneralBattle, SwitchSoul, DuelAssets):
         self.ui_goto(page_main)
         # 切换阴阳师
         if con.switch_enabled:
-            # 清明
-            if con.switch_onmyoji == Onmyoji.Qm:
-                self.switch_kagura(con, self.C_QM_ZHAN, self.I_QM_ZHAN)
-            # 神乐
-            elif con.switch_onmyoji == Onmyoji.Sl:
-                self.switch_kagura(con, self.C_SL_ZHAN, self.I_SL_ZHAN)
-            # 源博雅
-            elif con.switch_onmyoji == Onmyoji.Yby:
-                self.switch_kagura(con, self.C_YBY_ZHAN, self.I_YBY_ZHAN)
-            # 八百比丘尼
-            elif con.switch_onmyoji == Onmyoji.Bbbqn:
-                self.switch_kagura(con, self.C_BBBQN_ZHAN, self.I_BBBQN_ZHAN)
-            # 源赖光
-            elif con.switch_onmyoji == Onmyoji.Ylg:
-                self.switch_yorimitsu()
+            self.switch_duel_onmyoji(con.switch_onmyoji)
 
         self.ui_get_current_page()
         self.ui_goto(page_duel)
@@ -200,6 +187,22 @@ class ScriptTask(GameUi, GeneralBattle, SwitchSoul, DuelAssets):
             logger.info('Souls Switch no find nothing')
         logger.info('Souls Switch is complete')
         self.ui_click(self.I_UI_BACK_YELLOW, self.I_D_TEAM)
+
+    def switch_duel_onmyoji(self, onmyoji: Onmyoji):
+        """
+        切换阴阳师/英杰，沿用原库 SwitchOnmyoji 组件（会先切到正确的分页再选择出战）
+        """
+        onmyoji_map = {
+            Onmyoji.Ylg: SwitchOnmyojiType.YORIMITSU,
+            Onmyoji.Qm: SwitchOnmyojiType.SEIMI,
+            Onmyoji.Sl: SwitchOnmyojiType.KAGURA,
+            Onmyoji.Yby: SwitchOnmyojiType.HIROMASA,
+            Onmyoji.Bbbqn: SwitchOnmyojiType.YAO_BIKUNI,
+            Onmyoji.Mcng: SwitchOnmyojiType.MICHINAGA,
+        }
+        self.ui_get_current_page()
+        self.ui_goto(page_onmyodo)
+        self.switch_onmyoji(onmyoji_map[onmyoji])
 
     def switch_kagura(self,con, target1, target2):
         click_count = 0  # 计数

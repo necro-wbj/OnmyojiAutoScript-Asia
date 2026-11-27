@@ -18,6 +18,7 @@ class Onmyoji(str, Enum):
     Sl = '神乐'
     Yby = '源博雅'
     Bbbqn = '八百比丘尼'
+    Mcng = '藤原道长'
 
 
 class DuelConfig(ConfigBase):
