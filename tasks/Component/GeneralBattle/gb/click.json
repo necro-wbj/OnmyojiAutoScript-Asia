@@ -67,20 +67,20 @@
   },
   {
     "itemName": "green_left_1",
-    "roiFront": "128,433,90,150",
-    "roiBack": "128,433,90,150",
+    "roiFront": "272,421,90,150",
+    "roiBack": "272,421,90,150",
     "description": "从左开始第一个绿标"
   },
   {
     "itemName": "green_left_2",
-    "roiFront": "371,385,81,145",
-    "roiBack": "371,385,81,145",
+    "roiFront": "460,357,81,145",
+    "roiBack": "460,357,81,145",
     "description": "从左开始第二个绿标"
   },
   {
     "itemName": "green_left_3",
-    "roiFront": "586,328,100,76",
-    "roiBack": "586,328,100,76",
+    "roiFront": "612,328,100,76",
+    "roiBack": "612,328,100,76",
     "description": "从左开始第三个绿标"
   },
   {
@@ -91,8 +91,8 @@
   },
   {
     "itemName": "green_left_5",
-    "roiFront": "1059,416,85,145",
-    "roiBack": "1059,416,85,145",
+    "roiFront": "955,409,85,145",
+    "roiBack": "955,409,85,145",
     "description": "从左开始第五个绿标"
   },
   {
