@@ -27,6 +27,7 @@ from tasks.Component.SwitchSoul.switch_soul import SwitchSoul
 # 未使用: 頁面統一透過下方 game.page_xxx 存取
 # from tasks.GameUi.page import page_main, page_shikigami_records
 from tasks.GameUi.game_ui import GameUi
+from tasks.GlobalGame.assets import GlobalGameAssets as GGA
 import tasks.Component.GeneralBattle.config_general_battle
 import tasks.ActivityShikigami.page as game
 from typing import Any
@@ -268,7 +269,7 @@ class ScriptTask(GameUi, BaseActivity, SwitchSoul, ActivityShikigamiAssets):
             if not self.is_in_battle(False):
                 return True
             if exit_clicked:
-                self.appear_then_click(self.I_EXIT_ENSURE)
+                self.appear_then_click(GGA.I_UI_CONFIRM)
             if not exit_clicked and self.appear_then_click(self.I_EXIT):
                 exit_clicked = True
             sleep(random.uniform(0.5, 1.5))

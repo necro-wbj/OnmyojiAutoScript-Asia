@@ -18,6 +18,7 @@ from tasks.Component.GeneralBattle.general_battle import GeneralBattle
 from tasks.Component.config_base import ConfigBase, Time
 from tasks.GameUi.game_ui import GameUi
 from tasks.GameUi.page import page_main, page_kekkai_toppa, page_shikigami_records, page_guild
+from tasks.GlobalGame.assets import GlobalGameAssets as GGA
 from tasks.RealmRaid.assets import RealmRaidAssets
 
 from module.logger import logger
@@ -547,20 +548,20 @@ class ScriptTask(GeneralBattle, GameUi, SwitchSoul, AbyssShadowsAssets):
             self.screenshot()
             if self.appear_then_click(self.I_EXIT, interval=1.5):
                 continue
-            if self.appear(self.I_EXIT_ENSURE):
+            if self.appear(GGA.I_UI_CONFIRM):
                 break
         logger.info(f"Click {self.I_EXIT.name}")
 
         # 点击返回确认
         while 1:
             self.screenshot()
-            if self.appear_then_click(self.I_EXIT_ENSURE, interval=1.5):
+            if self.appear_then_click(GGA.I_UI_CONFIRM, interval=1.5):
                 continue
             if self.appear_then_click(self.I_WIN, interval=1.5):
                 continue
             if self.appear(self.I_ABYSS_NAVIGATION):
                 break
-        logger.info(f"Click {self.I_EXIT_ENSURE.name}")
+        logger.info(f"Click {GGA.I_UI_CONFIRM.name}")
 
         return True
 

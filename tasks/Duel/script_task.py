@@ -544,7 +544,7 @@ class ScriptTask(GameUi, GeneralBattle, SwitchSoul, DuelAssets):
             self.screenshot()
             if self.appear(self.I_D_FAIL) or self.appear(self.I_FALSE):
                 return
-            if self.appear_then_click(self.I_EXIT_ENSURE):
+            if self.appear_then_click(GGA.I_UI_CONFIRM, interval=1):
                 continue
             if self.appear_then_click(self.I_DUEL_EXIT, interval=1):
                 continue

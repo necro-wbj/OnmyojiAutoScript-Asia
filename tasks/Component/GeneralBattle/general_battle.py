@@ -123,7 +123,7 @@ class GeneralBattle(GeneralBuff, GeneralBattleAssets):
             self.screenshot()
             if self.appear_then_click(self.I_EXIT, interval=1.5):
                 continue
-            if self.appear(GlobalGameAssets.I_UI_CONFIRM) or self.appear(self.I_EXIT_ENSURE):
+            if self.appear(GlobalGameAssets.I_UI_CONFIRM):
                 break
         logger.info(f"Click {self.I_EXIT.name}")
 
@@ -131,8 +131,6 @@ class GeneralBattle(GeneralBuff, GeneralBattleAssets):
         while 1:
             self.screenshot()
             if self.appear_then_click(GlobalGameAssets.I_UI_CONFIRM, interval=1.5):
-                continue
-            if self.appear_then_click(self.I_EXIT_ENSURE, interval=1.5):
                 continue
             if self.appear(self.I_FALSE):
                 break
@@ -167,15 +165,13 @@ class GeneralBattle(GeneralBuff, GeneralBattleAssets):
             self.screenshot()
             if self.appear_then_click(self.I_EXIT, interval=1.5):
                 continue
-            if self.appear(GlobalGameAssets.I_UI_CONFIRM) or self.appear(self.I_EXIT_ENSURE):
+            if self.appear(GlobalGameAssets.I_UI_CONFIRM):
                 break
 
         # 点击返回确认
         while 1:
             self.screenshot()
             if self.appear_then_click(GlobalGameAssets.I_UI_CONFIRM, interval=1.5):
-                continue
-            if self.appear_then_click(self.I_EXIT_ENSURE, interval=1.5):
                 continue
             if self.appear_then_click(self.I_FALSE, interval=1.5):
                 continue
