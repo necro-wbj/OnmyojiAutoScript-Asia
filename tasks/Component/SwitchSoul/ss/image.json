@@ -146,7 +146,7 @@
   {
     "itemName": "sou_click_present",
     "imageName": "ss_sou_click_present.png",
-    "roiFront": "967,305,43,22",
+    "roiFront": "982,305,16,22",
     "roiBack": "965,142,48,480",
     "method": "Template matching",
     "threshold": 0.9,
