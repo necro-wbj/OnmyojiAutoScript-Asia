@@ -4,7 +4,9 @@
 
 ## 原庫
 
-- 原庫：`runhey/OnmyojiAutoScript`，本地 remote 名稱為 `upstream`，同步以 `upstream/dev` 為準。
+- 原庫：`nearaura/OnmyojiAutoScript`，本地 remote 名稱為 `upstream`，同步以 `upstream/dev` 為準。
+  - 這是暫時的備份倉庫：`runhey` 的 GitHub 帳號於 2026-11-08 被停權，申訴成功後要改回 `runhey/OnmyojiAutoScript`。
+  - 國內鏡像：`gitcode.com/OnmyojiAutoScript/OnmyojiAutoScript`、`gitee.com/runheng/OnmyojiAutoScript`。
 - 本專案：`necro-wbj/OnmyojiAutoScript-Asia`（`origin`）。
 - 修正任何問題前，先用 `check-upstream-fix` skill 查原庫是否已修過。
 

@@ -1,6 +1,6 @@
 ---
 name: check-upstream-fix
-description: 修正任何 bug 或功能問題之前使用。先查原庫 runhey/OnmyojiAutoScript（upstream/dev）是否已修過同一個問題，決定要 cherry-pick、等同步，還是本地暫時修正，並依原庫寫法降低之後的合併衝突。
+description: 修正任何 bug 或功能問題之前使用。先查原庫 nearaura/OnmyojiAutoScript（upstream/dev）是否已修過同一個問題，決定要 cherry-pick、等同步，還是本地暫時修正，並依原庫寫法降低之後的合併衝突。
 ---
 
 # 修正前先查原庫
