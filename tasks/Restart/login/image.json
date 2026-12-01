@@ -128,11 +128,11 @@
   {
     "itemName": "login_comment_request",
     "imageName": "login_login_comment_request.png",
-    "roiFront": "535,523,201,42",
-    "roiBack": "535,523,201,42",
+    "roiFront": "594,528,135,32",
+    "roiBack": "579,513,165,62",
     "method": "Template matching",
-    "threshold": 0.8,
-    "description": "請求評論"
+    "threshold": 0.9,
+    "description": "評價彈窗：下次再說吧"
   },
   {
     "itemName": "charactars",

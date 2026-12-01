@@ -103,8 +103,8 @@ class RestartAssets:
 	I_LOGIN_DOWNLOAD_DRAW = RuleImage(roi_front=(743,459,100,42), roi_back=(651,328,320,241), threshold=0.7, method="Template matching", file="./tasks/Restart/login/login_login_download_draw.png")
 	# 同意协议 
 	I_LOGIN_CONTRACT_AGREE = RuleImage(roi_front=(535,575,209,62), roi_back=(535,575,209,62), threshold=0.8, method="Template matching", file="./tasks/Restart/login/login_login_contract_agree.png")
-	# 請求評論 
-	I_LOGIN_COMMENT_REQUEST = RuleImage(roi_front=(535,523,201,42), roi_back=(535,523,201,42), threshold=0.8, method="Template matching", file="./tasks/Restart/login/login_login_comment_request.png")
+	# 評價彈窗：下次再說吧
+	I_LOGIN_COMMENT_REQUEST = RuleImage(roi_front=(594,528,135,32), roi_back=(579,513,165,62), threshold=0.9, method="Template matching", file="./tasks/Restart/login/login_login_comment_request.png")
 	# 已有角色 
 	I_CHARACTARS = RuleImage(roi_front=(246,535,100,31), roi_back=(219,523,173,57), threshold=0.8, method="Template matching", file="./tasks/Restart/login/login_charactars.png")
 	# description 

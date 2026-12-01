@@ -41,6 +41,10 @@ class LoginHandler(BaseTask, RestartAssets):
                 orientation_timer.reset()
 
             self.screenshot()
+            # 評價彈窗會擋住庭院卷軸，必須先關閉。
+            if self.appear_then_click(self.I_LOGIN_COMMENT_REQUEST, interval=0.8):
+                logger.info('Dismiss review prompt')
+                continue
             # 取消继续战斗
             if self.appear_then_click(self.I_CANCEL_BATTLE, interval=0.8):
                 logger.info('Cancel continue battle')
