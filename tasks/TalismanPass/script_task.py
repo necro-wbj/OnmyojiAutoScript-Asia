@@ -21,6 +21,7 @@ class ScriptTask(GameUi, TalismanPassAssets):
 
         # 收取全部奖励
         if self.in_task():
+            self.goto_task_tab()
             self.get_all()
         # 收取花合战等级奖励
         self.get_flower(con.level_reward)
@@ -30,6 +31,19 @@ class ScriptTask(GameUi, TalismanPassAssets):
             self.harvest_soul()
         self.set_next_run(task='TalismanPass', success=True, finish=True)
         raise TaskEnd('TalismanPass')
+
+    def goto_task_tab(self):
+        """
+        先切到任务页签，任务奖励领完等级才会累积，之后才能在奖励页签领取
+        :return:
+        """
+        self.screenshot()
+        if not self.appear(self.I_RED_POINT_TASK):
+            logger.info('No task reward')
+            return
+        self.appear_then_click(self.I_RED_POINT_TASK)
+        time.sleep(1)
+        logger.info('Switch to task tab')
 
     def get_all(self):
         """

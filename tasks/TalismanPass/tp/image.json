@@ -11,37 +11,37 @@
   {
     "itemName": "red_point_task",
     "imageName": "tp_red_point_task.png",
-    "roiFront": "1229,297,23,24",
-    "roiBack": "1217,284,46,52",
+    "roiFront": "1227,301,23,24",
+    "roiBack": "1210,289,66,58",
     "method": "Template matching",
-    "threshold": 0.8,
+    "threshold": 0.7,
     "description": "任务 的右上方红点"
   },
   {
     "itemName": "red_point_day",
     "imageName": "tp_red_point_day.png",
-    "roiFront": "639,157,23,26",
-    "roiBack": "622,145,47,58",
+    "roiFront": "635,160,23,26",
+    "roiBack": "615,151,70,45",
     "method": "Template matching",
-    "threshold": 0.8,
+    "threshold": 0.7,
     "description": "今日 的右上方红点"
   },
   {
     "itemName": "red_point_week",
     "imageName": "tp_red_point_week.png",
-    "roiFront": "800,153,24,25",
-    "roiBack": "786,147,48,40",
+    "roiFront": "803,161,24,25",
+    "roiBack": "792,151,48,44",
     "method": "Template matching",
-    "threshold": 0.8,
+    "threshold": 0.7,
     "description": "本周 的右上方红点"
   },
   {
     "itemName": "red_point_level",
     "imageName": "tp_red_point_level.png",
-    "roiFront": "1226,165,21,22",
-    "roiBack": "1214,154,41,54",
+    "roiFront": "1232,170,13,13",
+    "roiBack": "1202,156,58,65",
     "method": "Template matching",
-    "threshold": 0.8,
+    "threshold": 0.7,
     "description": "等级奖励"
   },
   {
@@ -50,7 +50,7 @@
     "roiFront": "203,435,122,59",
     "roiBack": "203,435,122,59",
     "method": "Template matching",
-    "threshold": 0.6,
+    "threshold": 0.8,
     "description": "选择一号奖励"
   },
   {
@@ -59,7 +59,7 @@
     "roiFront": "577,435,122,55",
     "roiBack": "577,435,122,55",
     "method": "Template matching",
-    "threshold": 0.6,
+    "threshold": 0.8,
     "description": "选择二号奖励"
   },
   {
@@ -68,7 +68,7 @@
     "roiFront": "967,433,109,61",
     "roiBack": "967,433,109,61",
     "method": "Template matching",
-    "threshold": 0.6,
+    "threshold": 0.8,
     "description": "选择三号奖励"
   },
   {
@@ -104,7 +104,7 @@
     "roiFront": "248,501,34,37",
     "roiBack": "165,389,929,168",
     "method": "Template matching",
-    "threshold": 0.8,
+    "threshold": 0.7,
     "description": "点击随机御魂"
   },
   {
