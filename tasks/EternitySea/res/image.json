@@ -2,8 +2,8 @@
   {
     "itemName": "eternity_sea",
     "imageName": "res_eternity_sea.png",
-    "roiFront": "1139,93,127,416",
-    "roiBack": "1139,93,127,416",
+    "roiFront": "1168,96,64,228",
+    "roiBack": "1100,60,170,330",
     "method": "Template matching",
     "threshold": 0.8,
     "description": "选择永生之海"
@@ -11,8 +11,8 @@
   {
     "itemName": "form_team",
     "imageName": "res_form_team.png",
-    "roiFront": "939,594,96,90",
-    "roiBack": "939,594,96,90",
+    "roiFront": "966,603,90,48",
+    "roiBack": "950,590,120,80",
     "method": "Template matching",
     "threshold": 0.8,
     "description": "组队"
@@ -20,8 +20,8 @@
   {
     "itemName": "eternity_sea_fire",
     "imageName": "res_eternity_sea_fire.png",
-    "roiFront": "1108,592,96,93",
-    "roiBack": "1108,592,96,93",
+    "roiFront": "1146,596,92,48",
+    "roiBack": "1130,585,125,70",
     "method": "Template matching",
     "threshold": 0.8,
     "description": "挑战"
@@ -29,19 +29,19 @@
   {
     "itemName": "eternitysea_unlock",
     "imageName": "res_eternitysea_unlock.png",
-    "roiFront": "556,560,35,34",
-    "roiBack": "556,560,35,34",
+    "roiFront": "707,659,15,18",
+    "roiBack": "624,645,271,59",
     "method": "Template matching",
-    "threshold": 0.8,
+    "threshold": 0.7,
     "description": "开锁"
   },
   {
     "itemName": "neweternitysea_lock",
     "imageName": "res_neweternitysea_lock.png",
-    "roiFront": "556,560,31,37",
-    "roiBack": "556,560,31,37",
+    "roiFront": "706,659,19,20",
+    "roiBack": "628,646,262,60",
     "method": "Template matching",
-    "threshold": 0.8,
+    "threshold": 0.7,
     "description": "关锁"
   },
   {

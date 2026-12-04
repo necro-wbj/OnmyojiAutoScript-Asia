@@ -74,8 +74,8 @@
   {
     "itemName": "fire_sea",
     "imageName": "gi_fire_sea.png",
-    "roiFront": "1160,586,100,68",
-    "roiBack": "1160,586,100,68",
+    "roiFront": "1166,612,80,46",
+    "roiBack": "1140,580,140,120",
     "method": "Template matching",
     "threshold": 0.8,
     "description": "description"
@@ -245,8 +245,8 @@
   {
     "itemName": "add_sea",
     "imageName": "gi_add_sea.png",
-    "roiFront": "836,269,100,62",
-    "roiBack": "836,269,100,62",
+    "roiFront": "302,237,100,100",
+    "roiBack": "250,190,700,200",
     "method": "Template matching",
     "threshold": 0.8,
     "description": "永生之海添加好友"
