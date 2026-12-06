@@ -4,6 +4,7 @@
 import time
 
 from module.logger import logger
+from module.base.timer import Timer
 
 from tasks.GameUi.page import page_main, page_guild
 from tasks.GameUi.game_ui import GameUi
@@ -75,6 +76,8 @@ class Scales(Buy, MallNavbar):
             return
 
         # 购买确认
+        missing = Timer(6, count=6)
+        click_count = 0
         while 1:
             self.screenshot()
             if self.appear(self.I_SCA_SIX_STAR) or self.appear(self.I_SCA_REWARD):
@@ -90,29 +93,52 @@ class Scales(Buy, MallNavbar):
                 logger.info('Scales get success')
                 break
 
-            if self.click(self.C_BUY_MORE, interval=5):
+            button = self.buy_confirm_click()
+            if self.buy_confirm_closed(button, missing):
+                logger.warning('Scales buy confirm button is gone, the purchase window is closed')
+                break
+            if self.click(button, interval=5):
+                click_count += 1
+                if click_count >= 5:
+                    logger.warning(f'Scales buy confirm clicked {click_count} times without reward, stop retry')
+                    break
                 continue
 
     def _scales_buy_sea_more(self, start_click, number: int = None):
         if not self._scales_buy_confirm(start_click, number):
             logger.warning('Scales sea buy aborted before confirm')
             return
+        missing = Timer(6, count=6)
+        click_count = 0
         while 1:
             self.screenshot()
             if self.appear(self.I_SCA_SELECT_1):
                 break
-            if self.click(self.C_BUY_MORE, interval=3):
+            # 勾選「自動選擇」時不會出現選魂畫面，會直接出現獲得御魂
+            if self.appear(self.I_SCA_SIX_STAR) or self.appear(self.I_SCA_REWARD):
+                break
+            button = self.buy_confirm_click()
+            if self.buy_confirm_closed(button, missing):
+                # 購買鈕消失又沒有選魂或獲得畫面，後面的迴圈會一直等，直接結束
+                logger.warning('Scales sea buy confirm button is gone, the purchase window is closed')
+                return
+            if self.click(button, interval=3):
+                click_count += 1
+                if click_count >= 5:
+                    # 後面的選魂迴圈沒有點擊，會一直等，直接結束
+                    logger.warning(f'Scales sea buy confirm clicked {click_count} times without reward, stop retry')
+                    return
                 continue
         logger.info('Scales start select souls')
         # 选择魂
         while 1:
             self.screenshot()
-            if self.appear(self.I_SCA_SIX_STAR):
+            if self.appear(self.I_SCA_SIX_STAR) or self.appear(self.I_SCA_REWARD):
                 logger.info('Scales buy success')
                 time.sleep(1.8)
                 while 1:
                     self.screenshot()
-                    if not self.appear(self.I_SCA_SIX_STAR):
+                    if not self.appear(self.I_SCA_SIX_STAR) and not self.appear(self.I_SCA_REWARD):
                         break
                     if self.click(self.C_SCA_SOULS_GET, interval=1.6):
                         continue
@@ -129,7 +155,7 @@ class Scales(Buy, MallNavbar):
         :param buy_number:
         :return:
         """
-        logger.hr('Scales orochi', 3)
+        logger.hr('密卷屋購買樸素御魂 Scales orochi', 3)
         if buy_number == 0:
             logger.info('The purchase quantity of Scales orochi is 0')
             return
@@ -213,7 +239,7 @@ class Scales(Buy, MallNavbar):
         :param buy_position:
         :return:
         """
-        logger.hr('Scales demon', 3)
+        logger.hr('密卷屋購買首領御魂 Scales demon', 3)
         if buy_number == 0:
             logger.info('The purchase quantity of Scales demon is 0')
             return
@@ -299,6 +325,7 @@ class Scales(Buy, MallNavbar):
             find_count += 1
             if find_count >= 12:
                 logger.warning(f'Can not find target demon class: {buy_class}')
+                self._scales_demon_back()
                 return
 
         # 选中目标后，点击兑换按钮
@@ -328,6 +355,12 @@ class Scales(Buy, MallNavbar):
             time.sleep(0.5)
 
         # 回到御魂礼盒界面
+        self._scales_demon_back()
+
+    def _scales_demon_back(self):
+        """
+        从首领御魂的选择界面回到御魂礼盒界面
+        """
         while 1:
             self.screenshot()
             if self.appear(self.I_SCA_DEMON_SOULS):
@@ -346,7 +379,7 @@ class Scales(Buy, MallNavbar):
         """
         buy_number_backup = buy_number
         buy_number_max = 30
-        logger.hr('Scales sea', 3)
+        logger.hr('密卷屋購買海國御魂 Scales sea', 3)
         if buy_number == 0:
             logger.info('The purchase quantity of Scales sea is 0')
             return

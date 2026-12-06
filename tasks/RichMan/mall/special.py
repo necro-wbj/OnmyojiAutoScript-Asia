@@ -29,15 +29,15 @@ class Special(Buy, MallNavbar):
         while 1:
             self.screenshot()
             if not totem_bought and self.appear(self.I_SP_BUY_TOTEM):
-                logger.hr('Buy totem', 3)
+                logger.hr('購買御靈 Buy totem', 3)
                 self._special_totom(con.totem_pass)
                 totem_bought = True
             if not medium_bought and self.appear(self.I_SP_BUY_MEDIUM):
-                logger.hr('Buy medium', 3)
+                logger.hr('購買中級契靈盤 Buy medium', 3)
                 self._special_medium(con.medium_bondling_discs)
                 medium_bought = True
             if not low_bought and self.appear(self.I_SP_BUY_LOW):
-                logger.hr('Buy low', 3)
+                logger.hr('購買低級契靈盤 Buy low', 3)
                 self._special_low(con.low_bondling_discs)
                 low_bought = True
 
@@ -57,7 +57,7 @@ class Special(Buy, MallNavbar):
         购买御灵，要求必须下滑出现御灵
         :return:
         """
-        logger.hr('Buy totem', 3)
+        logger.hr('購買御靈 Buy totem', 3)
         if not totem_pass:
             logger.info('Buy totem is disabled')
             return
@@ -80,7 +80,7 @@ class Special(Buy, MallNavbar):
         购买中级盘，要求必须下滑出现中级盘
         :return:
         """
-        logger.hr('Buy medium', 3)
+        logger.hr('購買中級契靈盤 Buy medium', 3)
         if buy_number <= 0:
             logger.info('Buy medium is disabled')
             return
@@ -116,7 +116,7 @@ class Special(Buy, MallNavbar):
         购买低级盘，要求必须下滑出现低级盘
         :return:
         """
-        logger.hr('Buy low', 3)
+        logger.hr('購買低級契靈盤 Buy low', 3)
         if buy_number <= 0:
             logger.info('Buy low is disabled')
             return

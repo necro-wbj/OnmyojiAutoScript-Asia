@@ -6,6 +6,7 @@ import time
 
 from module.logger import logger
 from module.base.timer import Timer
+from module.atom.ocr import RuleOcr
 
 from tasks.GameUi.page import page_main, page_guild
 from tasks.GameUi.game_ui import GameUi
@@ -67,12 +68,23 @@ class MallNavbar(GameUi, RichManAssets):
         self.ui_click(self.I_SIDE_SUER_HONOR, self.I_SIDE_CHECK_HONOR)
         self.wait_until_stable(self.I_SIDE_CHECK_HONOR, timer=Timer(1, count=1))
 
+    def _leave_honor(self):
+        """
+        鬥技頁的側欄會展開子分頁，友情點、勳章的位置會下移，所以先回到特殊頁
+        :return:
+        """
+        self.screenshot()
+        if self.appear(self.I_SIDE_CHECK_HONOR):
+            self.ui_click(self.I_SIDE_SURE_SPECIAL, self.I_SIDE_CHECK_SPECIAL)
+            self.wait_until_stable(self.I_SIDE_CHECK_SPECIAL, timer=Timer(1, count=1))
+
     def _enter_friendship(self):
         """
         友情点
         :return:
         """
         self._enter_sundry()
+        self._leave_honor()
         self.ui_click(self.I_SIDE_SURE_FRIENDS, self.I_SIDE_CHECK_FRIENDS)
         self.wait_until_stable(self.I_SIDE_CHECK_FRIENDS, timer=Timer(1, count=1))
 
@@ -82,6 +94,7 @@ class MallNavbar(GameUi, RichManAssets):
         :return:
         """
         self._enter_sundry()
+        self._leave_honor()
         self.ui_click(self.I_SIDE_SURE_MEDAL, self.I_SIDE_CHECK_MEDAL)
         self.wait_until_stable(self.I_SIDE_CHECK_MEDAL, timer=Timer(1, count=1))
 
@@ -102,6 +115,25 @@ class MallNavbar(GameUi, RichManAssets):
         self.ui_click(self.I_UI_BACK_YELLOW, self.I_CHECK_MALL)
         self.wait_until_stable(self.I_CHECK_MALL, timer=Timer(1, count=1))
 
+    def mall_money(self, money_ocr: RuleOcr) -> int:
+        """
+        读取货币栏数量。亚服大额数字会以「萬」显示，Digit 模式会漏掉单位
+        :param money_ocr: 货币栏的 ocr
+        :return: 读不到时回退成 Digit 的结果
+        """
+        fallback = money_ocr.ocr(self.device.image)
+        raw = RuleOcr(roi=money_ocr.roi, area=money_ocr.area, mode='Single', method='Default',
+                      keyword='', name=money_ocr.name).ocr(self.device.image)
+        if not isinstance(raw, str):
+            return fallback
+        text = raw.replace(':', '.').replace('：', '.').replace('。', '.').replace('億', '亿').replace('萬', '万')
+        match = re.search(r'(\d+(?:\.\d+)?)\s*([万亿]?)', text)
+        if not match:
+            return fallback
+        value = float(match.group(1)) * {'': 1, '万': 10000, '亿': 100000000}[match.group(2)]
+        logger.info(f'Mall money raw [{raw}] -> {int(value)}')
+        return int(value)
+
     def mall_resource(self, index: int) -> int:
         """
         获取商城资源，
@@ -117,7 +149,7 @@ class MallNavbar(GameUi, RichManAssets):
             6: self.O_MALL_RESOURCE_6,
         }
         self.screenshot()
-        result = match[index].ocr(self.device.image)
+        result = self.mall_money(match[index])
         # match = re.search(r'\d+', result)
         # result = int(match.group())
         if not isinstance(result, int):

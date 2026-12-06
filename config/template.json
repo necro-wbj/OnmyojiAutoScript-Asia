@@ -1291,6 +1291,7 @@
       "layer_10": false,
       "layer_9": false
     },
+      "white_daruma": false,
     "general_battle": {
       "lock_team_enable": false,
       "preset_enable": false,

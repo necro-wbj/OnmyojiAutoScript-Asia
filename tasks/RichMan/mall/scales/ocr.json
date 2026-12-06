@@ -1,8 +1,8 @@
 [
   {
     "itemName": "sca_number_orochi",
-    "roiFront": "40,318,33,25",
-    "roiBack": "40,318,33,25",
+    "roiFront": "43,319,28,18",
+    "roiBack": "43,319,28,18",
     "mode": "Digit",
     "method": "Default",
     "keyword": "",
@@ -19,8 +19,8 @@
   },
   {
     "itemName": "sca_number_sea",
-    "roiFront": "919,321,37,23",
-    "roiBack": "919,321,37,23",
+    "roiFront": "925,320,30,22",
+    "roiBack": "925,320,30,22",
     "mode": "Digit",
     "method": "Default",
     "keyword": "",
@@ -28,8 +28,8 @@
   },
   {
     "itemName": "sca_demon_postion",
-    "roiFront": "960,244,88,41",
-    "roiBack": "960,244,88,41",
+    "roiFront": "950,246,110,36",
+    "roiBack": "950,246,110,36",
     "mode": "Single",
     "method": "Default",
     "keyword": "",
@@ -37,8 +37,8 @@
   },
   {
     "itemName": "sca_res_orochi",
-    "roiFront": "566,9,126,37",
-    "roiBack": "566,9,126,37",
+    "roiFront": "500,10,135,36",
+    "roiBack": "500,10,135,36",
     "mode": "DigitCounter",
     "method": "Default",
     "keyword": "",

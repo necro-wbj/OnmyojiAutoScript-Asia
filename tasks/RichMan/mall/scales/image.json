@@ -29,7 +29,7 @@
   {
     "itemName": "sca_demon_boss_tzz",
     "imageName": "scales_sca_demon_boss_tzz.png",
-    "roiFront": "586,499,112,126",
+    "roiFront": "577,579,120,36",
     "roiBack": "192,122,904,516",
     "method": "Template matching",
     "threshold": 0.8,
@@ -38,7 +38,7 @@
   {
     "itemName": "sca_demon_boss_lc",
     "imageName": "scales_sca_demon_boss_lc.png",
-    "roiFront": "921,206,123,153",
+    "roiFront": "395,579,120,36",
     "roiBack": "192,122,904,516",
     "method": "Template matching",
     "threshold": 0.8,
@@ -47,16 +47,16 @@
   {
     "itemName": "sca_demon_boss_hkl",
     "imageName": "scales_sca_demon_boss_hkl.png",
-    "roiFront": "686,239,131,121",
+    "roiFront": "215,579,120,36",
     "roiBack": "192,122,904,516",
     "method": "Template matching",
-    "threshold": 0.6,
+    "threshold": 0.8,
     "description": "荒骷髅"
   },
   {
     "itemName": "sca_demon_boss_dzn",
     "imageName": "scales_sca_demon_boss_dzn.png",
-    "roiFront": "235,191,141,169",
+    "roiFront": "933,359,120,36",
     "roiBack": "192,122,904,516",
     "method": "Template matching",
     "threshold": 0.8,
@@ -65,7 +65,7 @@
   {
     "itemName": "sca_demon_boss_sql",
     "imageName": "scales_sca_demon_boss_sql.png",
-    "roiFront": "464,193,136,160",
+    "roiFront": "755,359,120,36",
     "roiBack": "192,122,904,516",
     "method": "Template matching",
     "threshold": 0.8,
@@ -74,7 +74,7 @@
   {
     "itemName": "sca_demon_boss_glgj",
     "imageName": "scales_sca_demon_boss_glgj.png",
-    "roiFront": "907,476,141,141",
+    "roiFront": "577,359,120,36",
     "roiBack": "192,122,904,516",
     "method": "Template matching",
     "threshold": 0.8,
@@ -83,7 +83,7 @@
   {
     "itemName": "sca_demon_boss_yhh",
     "imageName": "scales_sca_demon_boss_yhh.png",
-    "roiFront": "705,517,100,100",
+    "roiFront": "395,359,120,36",
     "roiBack": "192,122,904,516",
     "method": "Template matching",
     "threshold": 0.8,
@@ -92,7 +92,7 @@
   {
     "itemName": "sca_demon_boss_dhsj",
     "imageName": "scales_sca_demon_boss_dhsj.png",
-    "roiFront": "254,252,100,100",
+    "roiFront": "215,139,120,36",
     "roiBack": "192,122,904,516",
     "method": "Template matching",
     "threshold": 0.8,
@@ -101,7 +101,7 @@
   {
     "itemName": "sca_demon_boss_fyc",
     "imageName": "scales_sca_demon_boss_fyc.png",
-    "roiFront": "480,251,100,100",
+    "roiFront": "395,139,120,36",
     "roiBack": "192,122,904,516",
     "method": "Template matching",
     "threshold": 0.8,
@@ -110,7 +110,7 @@
   {
     "itemName": "sca_demon_boss_yzs",
     "imageName": "scales_sca_demon_boss_yzs.png",
-    "roiFront": "709,252,100,100",
+    "roiFront": "577,139,120,36",
     "roiBack": "192,122,904,516",
     "method": "Template matching",
     "threshold": 0.8,
@@ -119,7 +119,7 @@
   {
     "itemName": "sca_demon_boss_yyxp",
     "imageName": "scales_sca_demon_boss_yyxp.png",
-    "roiFront": "932,249,100,100",
+    "roiFront": "755,139,120,36",
     "roiBack": "192,122,904,516",
     "method": "Template matching",
     "threshold": 0.8,
@@ -128,7 +128,7 @@
   {
     "itemName": "sca_demon_boss_tyyz",
     "imageName": "scales_sca_demon_boss_tyyz.png",
-    "roiFront": "255,518,100,100",
+    "roiFront": "933,139,120,36",
     "roiBack": "192,122,904,516",
     "method": "Template matching",
     "threshold": 0.8,
@@ -137,7 +137,7 @@
   {
     "itemName": "sca_demon_boss_bzj",
     "imageName": "scales_sca_demon_boss_bzj.png",
-    "roiFront": "480,518,100,100",
+    "roiFront": "215,359,120,36",
     "roiBack": "192,122,904,516",
     "method": "Template matching",
     "threshold": 0.8,

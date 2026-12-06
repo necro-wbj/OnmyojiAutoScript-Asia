@@ -23,15 +23,15 @@ class FriendshipPoints(Special):
 
         # 购买
         if con.white_daruma:
-            logger.hr('Buy white daruma', 3)
+            logger.hr('友情點購買奉為達摩 Buy white daruma', 3)
             self.buy_mall_one(buy_button=self.I_FS_WHITE_CLICK, buy_check=self.I_FS_WHITE_CHECK,
                               money_ocr=self.O_MALL_RESOURCE_5, buy_money=1000)
         if con.red_daruma != 0:
-            logger.hr('Buy red daruma', 3)
+            logger.hr('友情點購買招福達摩 Buy red daruma', 3)
             self.buy_mall_more(buy_button=self.I_FS_RED, remain_number=False, money_ocr=self.O_MALL_RESOURCE_5,
                                buy_number=con.red_daruma, buy_max=99, buy_money=150)
         if con.broken_amulet != 0:
-            logger.hr('Buy broken amulet', 3)
+            logger.hr('友情點購買破碎的符咒 Buy broken amulet', 3)
             self.buy_mall_more(buy_button=self.I_FS_BROKEN, remain_number=False, money_ocr=self.O_MALL_RESOURCE_5,
                                buy_number=con.broken_amulet, buy_max=99, buy_money=100)
 
@@ -56,7 +56,7 @@ class FriendshipPoints(Special):
             logger.warning('Remain number is 0')
             return False
         # 检查总勋章
-        current_money = money_ocr.ocr(self.device.image)
+        current_money = self.mall_money(money_ocr)
         if not isinstance(current_money, int):
             logger.warning('Money ocr failed')
             return False
@@ -98,7 +98,7 @@ class FriendshipPoints(Special):
                 logger.warning(f'Remain number is {_remain}, buy number is {buy_number}')
                 buy_number = _remain
         # 检查钱够不够
-        current_money = money_ocr.ocr(self.device.image)
+        current_money = self.mall_money(money_ocr)
         if not isinstance(current_money, int):
             logger.warning('Money ocr failed')
             return

@@ -32,26 +32,48 @@ class Guild(Buy, GameUi, RichManAssets):
                 continue
         logger.info('Enter guild store success')
         time.sleep(0.5)
+
+        # 向下滑找到購買的物品，買完一項就重新截圖，商品位置會隨捲動改變
+        blue_bought, scrap_bought, skin_bought = False, False, False
+        max_swipes = 8
+        swipe_count = 0
         while 1:
             self.screenshot()
-            # 功勋商店 购买皮肤券 现在问题是皮肤券作为下滑判断标志,下滑过程中roi_front[1]发生了变化,
-            # 导致后续识别本周剩余数量位置偏差,现在解决方案是创建一个相同属性的I_GUILD_SKIN_CHECK 来作为判断标志
-            if self.appear(self.I_GUILD_SKIN_CHECK):
-                break
-            if self.swipe(self.S_GUILD_STORE, interval=1.5):
-                time.sleep(2)
+            if not blue_bought and con.mystery_amulet and self.appear(self.I_GUILD_BLUE):
+                # 蓝票
+                self._guild_mystery_amulet()
+                blue_bought = True
+                continue
+            if not scrap_bought and con.black_daruma_scrap and self.appear(self.I_GUILD_SCRAP):
+                # 黑碎
+                self._guild_black_daruma_scrap()
+                scrap_bought = True
+                continue
+            if not skin_bought and con.skin_ticket and self.appear(self.I_GUILD_SKIN):
+                # 皮肤券
+                self._guild_skin_ticket(con.skin_ticket)
+                skin_bought = True
                 continue
 
-        # 开始购买
-        if con.mystery_amulet:
-            # 蓝票
-            self._guild_mystery_amulet()
-        if con.black_daruma_scrap:
-            # 黑碎
-            self._guild_black_daruma_scrap()
-        if con.skin_ticket:
-            # 皮肤券
-            self._guild_skin_ticket(con.skin_ticket)
+            # 需要購買的物品都處理完了
+            if ((not con.mystery_amulet or blue_bought)
+                    and (not con.black_daruma_scrap or scrap_bought)
+                    and (not con.skin_ticket or skin_bought)):
+                logger.info('All guild store items processed')
+                break
+            # 滑到最下方了
+            if self.appear(self.I_GUILD_SWIPE_CHECK):
+                logger.info('Guild store reached the bottom')
+                break
+            # 避免無限循環
+            if swipe_count >= max_swipes:
+                logger.warning('Guild store swipe too many times')
+                break
+
+            # 向下滑動尋找商品，swipe 沒有回傳值，所以不靠回傳值計數
+            self.swipe(self.S_GUILD_STORE)
+            swipe_count += 1
+            time.sleep(1.5)
 
         # 回去
         while 1:
@@ -65,7 +87,7 @@ class Guild(Buy, GameUi, RichManAssets):
 
     def _guild_mystery_amulet(self):
         # 蓝票
-        logger.hr('Guild mystery amulet', 2)
+        logger.hr('功勳商店購買藍票 Guild mystery amulet', 2)
         self.screenshot()
         if not self.buy_check_money(self.O_GUILD_TOTAL, 240):
             return False
@@ -79,7 +101,7 @@ class Guild(Buy, GameUi, RichManAssets):
 
     def _guild_black_daruma_scrap(self):
         # 黑碎
-        logger.hr('Guild black daruma scrap', 2)
+        logger.hr('功勳商店購買黑蛋碎片 Guild black daruma scrap', 2)
         self.screenshot()
         if not self.buy_check_money(self.O_GUILD_TOTAL, 200):
             return False
@@ -93,7 +115,7 @@ class Guild(Buy, GameUi, RichManAssets):
 
     def _guild_skin_ticket(self, num: int = 0):
         # 皮肤券
-        logger.hr('Guild skin ticket', 2)
+        logger.hr('功勳商店購買皮膚券 Guild skin ticket', 2)
         if num == 0:
             logger.warning('No buy skin ticket')
             return False
@@ -123,6 +145,9 @@ class Guild(Buy, GameUi, RichManAssets):
         self.screenshot()
         result = self.O_GUILD_REMAIN.ocr(self.device.image)
         logger.warning(result)
+        if '級' in result or '级' in result or '解鎖' in result or '解锁' in result:
+            logger.warning('商品尚未解鎖（寮等級不足），略過')
+            return 0
         result = result.replace('？', '2').replace('?', '2').replace(':', '；')
         try:
             result = re.findall(r'\d+', result)[0]

@@ -5,7 +5,7 @@ from datetime import timedelta
 from pydantic import BaseModel, Field
 
 from tasks.Component.config_scheduler import Scheduler
-from tasks.Component.config_base import ConfigBase
+from tasks.Component.config_base import ConfigBase, dynamic_hide
 from tasks.Utils.config_enum import DemonClass
 
 
@@ -43,6 +43,7 @@ class HonorRoom(BaseModel):
     # 杂货铺 荣誉购买
     enable: bool = Field(title='Enable', default=False)
     mystery_amulet: bool = Field(title='Mystery Amulet', default=False, description='mystery_amulet_help_honor')
+    white_daruma: bool = Field(title='White Daruma', default=False)
     black_daruma_scrap: bool = Field(title='Black Daruma Scrap', default=False, description='black_daruma_scrap_help_honor')
 
 class FriendshipPoints(BaseModel):
@@ -102,7 +103,8 @@ class RichMan(ConfigBase):
     friendship_points: FriendshipPoints = Field(default_factory=FriendshipPoints)
     medal_room: MedalRoom = Field(default_factory=MedalRoom)
     charisma: Charisma = Field(default_factory=Charisma)
-
+    # 亞服不支援魅力值商店，不在 GUI 顯示
+    hide_fields = dynamic_hide('charisma')
     thousand_things: ThousandThings = Field(default_factory=ThousandThings)
     consignment: Consignment = Field(default_factory=Consignment)
     scales: Scales = Field(default_factory=Scales)

@@ -24,11 +24,13 @@ class Charisma(FriendshipPoints):
         # 开始
         # 黑色碎片
         if con.black_daruma_scrap:
+            logger.hr('人氣商店購買黑蛋碎片 Buy black daruma scrap', 3)
             self.buy_mall_more(buy_button=self.I_CH_BLACK, remain_number=True,
                                money_ocr=self.O_MALL_RESOURCE_5,
                                buy_number=2, buy_max=2, buy_money=320)
         # 蓝票
         if con.mystery_amulet:
+            logger.hr('人氣商店購買藍票 Buy mystery amulet', 3)
             self.buy_mall_one(buy_button=self.I_CH_BLUE, buy_check=self.I_CH_CHECK_BLUE,
                               money_ocr=self.O_MALL_RESOURCE_5, buy_money=400)
 

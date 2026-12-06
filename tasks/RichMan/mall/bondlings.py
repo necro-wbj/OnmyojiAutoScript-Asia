@@ -27,15 +27,19 @@ class Bondlings(Buy, MallNavbar):
         self.wait_until_appear(self.I_MALL_BONDLINGS_CHECK)
 
         # 购买石头
+        logger.hr('契靈商店購買契靈石 Buy bondling stone', 3)
         self._bondlings_base(buy_button=self.I_BL_BUY_STONE, remain_number=self.O_BL_RES_STONE, check_class=2,
                              buy_number=con.bondling_stone, buy_max=10, buy_money=30)
         # 购买御魂
+        logger.hr('契靈商店購買隨機御魂 Buy random soul', 3)
         self._bondlings_base(buy_button=self.I_BL_BUY_SOULS, remain_number=self.O_BL_RES_SOULS, check_class=1,
                              buy_number=con.random_soul, buy_max=25, buy_money=20)
         # 购买高级盘
+        logger.hr('契靈商店購買高級契靈盤 Buy high bondling discs', 3)
         self._bondlings_base(buy_button=self.I_BL_BUY_HIGH, remain_number=self.O_BL_RES_HIGH, check_class=3,
                              buy_number=con.high_bondling_discs, buy_max=10, buy_money=50)
         # 购买中级盘
+        logger.hr('契靈商店購買中級契靈盤 Buy medium bondling discs', 3)
         self._bondlings_base(buy_button=self.I_BL_BUY_MEDIUM, remain_number=self.O_BL_RES_MEDIUM, check_class=4,
                              buy_number=con.medium_bondling_discs, buy_max=25, buy_money=20)
 

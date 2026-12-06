@@ -70,5 +70,14 @@
     "method": "Template matching",
     "threshold": 0.8,
     "description": "购买检查"
+  },
+  {
+    "itemName": "guild_swipe_check",
+    "imageName": "guild_guild_swipe_check.png",
+    "roiFront": "565,268,85,32",
+    "roiBack": "540,250,140,70",
+    "method": "Template matching",
+    "threshold": 0.8,
+    "description": "已購買，出現在第二欄最底列的位置就當作滑到最下方"
   }
 ]

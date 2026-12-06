@@ -9,6 +9,7 @@ from tasks.GameUi.page import page_main, page_summon
 from tasks.GameUi.game_ui import GameUi
 from tasks.RichMan.assets import RichManAssets
 from tasks.RichMan.config import Shrine as ConfigShrine
+from tasks.RichMan.mall.navbar import MallNavbar
 
 
 class Shrine(GameUi, RichManAssets):
@@ -45,7 +46,8 @@ class Shrine(GameUi, RichManAssets):
 
     def shrine_check_money(self, mix: int) -> bool:
         self.screenshot()
-        current = self.O_TT_TOTOL.ocr(self.device.image)
+        # 亞服大額數字顯示「12萬」，Digit 模式會讀成 12，用能解析萬的 mall_money
+        current = MallNavbar.mall_money(self, self.O_TT_TOTOL)
         if not isinstance(current, int):
             logger.warning('OCR current money failed')
             return False
@@ -69,7 +71,7 @@ class Shrine(GameUi, RichManAssets):
         return False
 
     def shrine_black_daruma(self):
-        logger.hr('Shrine black daruma', 2)
+        logger.hr('神龕購買御行達摩 Shrine black daruma', 2)
         self.screenshot()
         if not self.shrine_check_money(1500):
             return
@@ -89,7 +91,7 @@ class Shrine(GameUi, RichManAssets):
         time.sleep(1)
 
     def shrine_white_five(self):
-        logger.hr('Shrine white five', 2)
+        logger.hr('神龕購買五星奉為達摩 Shrine white five', 2)
         self.screenshot()
         if not self.appear(self.I_S_WHITE_FIVE):
             logger.info('White five is not available')
@@ -109,7 +111,7 @@ class Shrine(GameUi, RichManAssets):
         time.sleep(1)
 
     def shrine_white_four(self):
-        logger.hr('Shrine white four', 2)
+        logger.hr('神龕購買四星奉為達摩 Shrine white four', 2)
         self.screenshot()
         if not self.appear(self.I_S_WHITE_FOUR):
             logger.info('White four is not available')
@@ -126,6 +128,8 @@ class Shrine(GameUi, RichManAssets):
         self.screenshot()
         if self.appear_then_click(self.I_S_BUY_UP, threshold=0.9):
             logger.info('Buy up')
+            # 亞服數量選擇與購買按鈕在同一個視窗，等數量更新後再購買
+            time.sleep(0.5)
         self.ui_click(self.I_S_BUY_WHITE_FOUR, self.I_S_CONFIRM_WHITE_FOUR)
         self.ui_get_reward(self.I_S_CONFIRM_WHITE_FOUR)
         self.ui_click_until_disappear(self.I_UI_BACK_RED)

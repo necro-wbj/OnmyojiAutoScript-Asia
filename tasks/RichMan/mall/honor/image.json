@@ -25,5 +25,14 @@
     "method": "Template matching",
     "threshold": 0.8,
     "description": "三星白蛋"
+  },
+  {
+    "itemName": "honor_swipe_check",
+    "imageName": "honor_honor_swipe_check.png",
+    "roiFront": "220,98,50,30",
+    "roiBack": "140,90,900,430",
+    "method": "Template matching",
+    "threshold": 0.8,
+    "description": "售罄，判斷是否滑動到已售完的區域"
   }
 ]

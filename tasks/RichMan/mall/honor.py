@@ -24,30 +24,42 @@ class Honor(Special):
         self._enter_honor()
         
         # 向下滑找到购买的物品
-        mystery_bought, black_bought = False, False
+        mystery_bought, white_bought, black_bought = False, False, False
         max_swipes = 3
         swipe_count = 0
         
         while 1:
             self.screenshot()
             if not mystery_bought and con.mystery_amulet and self.appear(self.I_HONOR_BLUE):
-                logger.hr('Buy blue mystery amulet', 3)
+                logger.hr('Honor購買藍票 Buy blue mystery amulet', 3)
                 self._honor_mystery_amulet(con.mystery_amulet)
                 mystery_bought = True
+                # 買完商品會重新排序，重新截圖再找下一個
+                continue
+
+            if not white_bought and con.white_daruma and self.appear(self.I_HONOR_WHITE):
+                logger.hr('Honor購買三星白蛋 Buy white daruma', 3)
+                self._honor_white_daruma(con.white_daruma)
+                white_bought = True
+                continue
+
             if not black_bought and con.black_daruma_scrap and self.appear(self.I_HONOR_BLACK):
-                logger.hr('Buy black daruma scrap', 3)
+                logger.hr('Honor購買黑蛋碎片 Buy black daruma scrap', 3)
                 self._honor_black_daruma_scrap(con.black_daruma_scrap)
                 black_bought = True
+                continue
 
             # 如果所有需要购买的物品都已购买完成
-            if (not con.mystery_amulet or mystery_bought) and (not con.black_daruma_scrap or black_bought):
+            if ((not con.mystery_amulet or mystery_bought)
+                    and (not con.white_daruma or white_bought)
+                    and (not con.black_daruma_scrap or black_bought)):
                 logger.info('All honor items processed')
                 break
             # 如果滑动次数过多，避免无限循环
             if swipe_count >= max_swipes:
                 break
             # 如果滑动到底了
-            if self.appear(self.I_SP_SWIPE_CHECK):
+            if self.appear(self.I_HONOR_SWIPE_CHECK):
                 break
 
             # 向下滑动寻找商品
@@ -56,7 +68,7 @@ class Honor(Special):
                 time.sleep(2)
 
     def _honor_mystery_amulet(self, enable: bool=False):
-        logger.hr('Buy mystery amulet', 3)
+        logger.hr('購買藍票 Buy mystery amulet', 3)
         if not enable:
             logger.info('Buy mystery amulet is disabled')
             return
@@ -72,12 +84,31 @@ class Honor(Special):
         if not self.mall_check_money(4, 1500):
             logger.warning('No enough money')
             return
-        # 使用动态位置点击购买
-        self.appear_then_click(self.I_HONOR_BLUE)
-        time.sleep(1)
+        # 购买: 点商品打开购买弹窗, 点加号拉满数量后确认购买
+        self.buy_more(self.I_HONOR_BLUE)
+
+    def _honor_white_daruma(self, enable: bool=False):
+        logger.hr('購買三星白蛋 Buy white daruma', 3)
+        if not enable:
+            logger.info('Buy white daruma is disabled')
+            return
+
+        # 检查剩余数量
+        remain_number = self._special_check_remain(self.I_HONOR_WHITE)
+        if not isinstance(remain_number, int):
+            logger.warning('Can not get remain number')
+            return
+        if remain_number == 0:
+            logger.warning(f'No white daruma {remain_number}')
+            return
+        if not self.mall_check_money(4, 1200):
+            logger.warning('No enough money')
+            return
+        self.buy_more(self.I_HONOR_WHITE)
+        time.sleep(0.5)
 
     def _honor_black_daruma_scrap(self, enable: bool=False):
-        logger.hr('Buy black daruma scrap', 3)
+        logger.hr('購買黑蛋碎片 Buy black daruma scrap', 3)
         if not enable:
             logger.info('Buy black daruma scrap is disabled')
             return

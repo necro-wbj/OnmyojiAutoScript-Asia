@@ -345,6 +345,9 @@ class ConfigModel(ConfigBase):
                 for group_name in groups.keys():
                     if group_name in key:
                         groups_value[key] = groups[group_name]
+            # 整個 group 被 dynamic_hide 隱藏
+            if value == 0xABCDEF:
+                continue
             result[key] = merge_value(groups_value[key], value, schema["$defs"])
 
         return result

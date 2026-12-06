@@ -33,6 +33,7 @@ class Consignment(Buy, MallNavbar):
         self.ui_click(self.I_CON_ENTER, self.I_CON_ENTER_CHECK)
         time.sleep(0.5)
         self.screenshot()
+        logger.hr('寄售屋購買寄售券 Buy consignment ticket', 3)
         # if enable it set is as always enough
         if not self.mall_check_money(3, 100):
             logger.warning('Consignment money is not enough')

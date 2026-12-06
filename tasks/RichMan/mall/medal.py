@@ -23,45 +23,45 @@ class Medal(FriendshipPoints):
             return
         self._enter_medal()
 
-        # 黑蛋
-        if con.black_daruma:
-            logger.hr('Buy black daruma', 3)
-            self.buy_mall_one(buy_button=self.I_ME_BLACK, buy_check=self.I_ME_CHECK_BLACK,
-                              money_ocr=self.O_MALL_RESOURCE_3, buy_money=480)
         # 蓝票
         if con.mystery_amulet:
-            logger.hr('Buy blue mystery amulet', 3)
+            logger.hr('購買藍票 Buy blue mystery amulet', 3)
             self.buy_mall_one(buy_button=self.I_ME_BLUE, buy_check=self.I_ME_CHECK_BLUE,
                               money_ocr=self.O_MALL_RESOURCE_3, buy_money=180)
-        # 体力100
-        if con.ap_100:
-            logger.hr('Buy 100 AP', 3)
-            self.buy_mall_one(buy_button=self.I_ME_AP, buy_check=self.I_ME_CHECK_AP,
-                              money_ocr=self.O_MALL_RESOURCE_3, buy_money=120)
+        # 黑蛋
+        if con.black_daruma:
+            logger.hr('購買御行達摩 Buy black daruma', 3)
+            self.buy_mall_one(buy_button=self.I_ME_BLACK, buy_check=self.I_ME_CHECK_BLACK,
+                              money_ocr=self.O_MALL_RESOURCE_3, buy_money=480)
         # 随机御魂
         if con.random_soul:
-            logger.hr('Buy random soul', 3)
+            logger.hr('購買隨機六星御魂 Buy random soul', 3)
             self.buy_mall_one(buy_button=self.I_ME_SOULS, buy_check=self.I_ME_CHECK_SOULS,
                               money_ocr=self.O_MALL_RESOURCE_5, buy_money=320)
         # 两颗白蛋
         if con.white_daruma:
-            logger.hr('Buy white daruma', 3)
+            logger.hr('購買奉為達摩 Buy white daruma', 3)
             self.buy_mall_more(buy_button=self.I_ME_WHITE, remain_number=True, money_ocr=self.O_MALL_RESOURCE_3,
                                buy_number=2, buy_max=2, buy_money=100)
         # 十张挑战券
         if con.challenge_pass:
-            logger.hr('Buy challenge pass', 3)
+            logger.hr('購買式神挑戰券 Buy challenge pass', 3)
             self.buy_mall_more(buy_button=self.I_ME_CHALLENGE_PASS, remain_number=True, money_ocr=self.O_MALL_RESOURCE_3,
                                buy_number=con.challenge_pass, buy_max=10, buy_money=30)
+        # 体力100
+        if con.ap_100:
+            logger.hr('購買100體力 Buy 100 AP', 3)
+            self.buy_mall_one(buy_button=self.I_ME_AP, buy_check=self.I_ME_CHECK_AP,
+                              money_ocr=self.O_MALL_RESOURCE_3, buy_money=120)
         # 红蛋
         if con.red_daruma:
-            logger.hr('Buy red daruma', 3)
+            logger.hr('購買招福達摩 Buy red daruma', 3)
             self.buy_mall_more(buy_button=self.I_ME_RED, remain_number=False,
                                money_ocr=self.O_MALL_RESOURCE_3,
                                buy_number=con.red_daruma, buy_max=99, buy_money=30)
         # 破碎的咒符
         if con.broken_amulet:
-            logger.hr('Buy broken amulet', 3)
+            logger.hr('購買破碎的符咒 Buy broken amulet', 3)
             self.buy_mall_more(buy_button=self.I_ME_BROKEN, remain_number=False,
                                money_ocr=self.O_MALL_RESOURCE_3,
                                buy_number=con.broken_amulet, buy_max=99, buy_money=20)

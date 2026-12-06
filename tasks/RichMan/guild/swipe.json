@@ -1,9 +1,9 @@
 [
   {
     "itemName": "guild_store",
-    "roiFront": "807,460,46,35",
-    "roiBack": "720,214,90,34",
+    "roiFront": "807,470,46,6",
+    "roiBack": "790,408,40,6",
     "mode": "default",
-    "description": "description"
+    "description": "一次約捲動 80px，原本拖 250px 會直接把商品滑出畫面"
   }
 ]

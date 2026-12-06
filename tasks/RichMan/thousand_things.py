@@ -59,6 +59,7 @@ class ThousandThings(GameUi, RichManAssets):
         if not self.appear(self.I_TT_TICKET_BULE):
             logger.info('No mystery amulet')
             return False
+        logger.hr('千物寶庫購買藍票 Buy mystery amulet', 3)
         if not self.tt_check_money(2000):
             return False
         while 1:
@@ -78,6 +79,7 @@ class ThousandThings(GameUi, RichManAssets):
         if not self.appear(self.I_TT_BLACK):
             logger.info('No black daruma scrap')
             return False
+        logger.hr('千物寶庫購買御行達摩碎片 Buy black daruma scrap', 3)
         if not self.tt_check_money(350):
             return False
         while 1:
@@ -97,6 +99,7 @@ class ThousandThings(GameUi, RichManAssets):
         if not self.appear(self.I_TT_AP):
             logger.info('No ap')
             return False
+        logger.hr('千物寶庫購買體力 Buy ap', 3)
         if not self.tt_check_money(600):
             return False
         self.O_TT_NUMBER.keyword = '2'

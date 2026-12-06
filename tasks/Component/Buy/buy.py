@@ -3,8 +3,11 @@
 # github https://github.com/runhey
 import time
 
+import cv2
+import numpy as np
+
 from tasks.GameUi.page import random_click
-from typing import Union
+from typing import Union, Optional
 
 from module.atom.image import RuleImage
 from module.atom.ocr import RuleOcr
@@ -16,6 +19,42 @@ from tasks.base_task import BaseTask
 from tasks.Component.Buy.assets import BuyAssets
 
 class Buy(BaseTask, BuyAssets):
+
+    def buy_confirm_click(self) -> Optional[RuleClick]:
+        """
+        購買彈窗的橘色購買鈕高度會隨說明文字行數、有沒有「自動選擇」列而不同(y 約 483-616)，
+        固定範圍會點到勾選框或齒輪。依目前畫面找出按鈕並縮小到按鈕內
+        :return: 找不到按鈕(彈窗沒開或已關閉)回傳 None，不要去點固定範圍
+        """
+        x1, y1, x2, y2 = 545, 460, 735, 660
+        hsv = cv2.cvtColor(self.device.image[y1:y2, x1:x2], cv2.COLOR_RGB2HSV)
+        mask = cv2.inRange(hsv, (10, 120, 200), (25, 255, 255))
+        count, _, stats, _ = cv2.connectedComponentsWithStats(mask)
+        best = None
+        for i in range(1, count):
+            x, y, w, h, area = stats[i]
+            if 150 <= w <= 180 and 40 <= h <= 58 and area >= 4000:
+                if best is None or area > best[4]:
+                    best = (x, y, w, h, area)
+        if best is None:
+            return None
+        x, y, w, h, _ = best
+        roi = (x1 + int(x) + 8, y1 + int(y) + 6, int(w) - 16, int(h) - 12)
+        return RuleClick(roi_front=roi, roi_back=roi, name=self.C_BUY_MORE.name)
+
+    @staticmethod
+    def buy_confirm_closed(button: Optional[RuleClick], missing: Timer) -> bool:
+        """
+        找不到購買鈕時開始計時，連續找不到超過 missing 的時間，就視為購買彈窗已經關閉
+        :param button: buy_confirm_click 的結果
+        :param missing: 例如 Timer(6, count=6)
+        :return:
+        """
+        if button is not None:
+            missing.clear()
+            return False
+        missing.start()
+        return missing.reached()
 
     def buy_one(self, start_click: Union[RuleImage, RuleOcr, RuleClick],
                 check_image: RuleImage):
@@ -153,6 +192,8 @@ class Buy(BaseTask, BuyAssets):
                     number_record.pop(0)
 
         # 购买确认
+        missing = Timer(6, count=6)
+        click_count = 0
         while 1:
             self.screenshot()
 
@@ -175,7 +216,15 @@ class Buy(BaseTask, BuyAssets):
                 logger.warning('Buy number limit')
                 break
 
-            if self.click(self.C_BUY_MORE, interval=2):
+            button = self.buy_confirm_click()
+            if self.buy_confirm_closed(button, missing):
+                logger.warning('Buy confirm button is gone, the purchase window is closed')
+                break
+            if self.click(button, interval=2):
+                click_count += 1
+                if click_count >= 5:
+                    logger.warning(f'Buy_more confirm clicked {click_count} times without reward, stop retry')
+                    break
                 continue
 
     def buy_check_money(self, target: RuleOcr, minimum: int):

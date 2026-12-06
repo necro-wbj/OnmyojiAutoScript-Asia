@@ -27,6 +27,8 @@ class RichManAssets:
 	I_GUILD_SKIN_CHECK = RuleImage(roi_front=(795,438,71,72), roi_back=(320,162,573,371), threshold=0.8, method="Template matching", file="./tasks/RichMan/guild/guild_guild_skin.png")
 	# 购买检查 
 	I_GUILD_CHECK_SCRAP = RuleImage(roi_front=(603,257,73,70), roi_back=(583,238,112,111), threshold=0.8, method="Template matching", file="./tasks/RichMan/guild/guild_guild_check_scrap.png")
+	# 已購買，出現在第二欄最底列的位置就當作滑到最下方 
+	I_GUILD_SWIPE_CHECK = RuleImage(roi_front=(565,268,85,32), roi_back=(540,250,140,70), threshold=0.8, method="Template matching", file="./tasks/RichMan/guild/guild_guild_swipe_check.png")
 
 
 	# Ocr Rule Assets
@@ -43,8 +45,8 @@ class RichManAssets:
 
 
 	# Swipe Rule Assets
-	# description 
-	S_GUILD_STORE = RuleSwipe(roi_front=(807,460,46,35), roi_back=(720,214,90,34), mode="default", name="guild_store")
+	# 一次約捲動 80px，原本拖 250px 會直接把商品滑出畫面 
+	S_GUILD_STORE = RuleSwipe(roi_front=(807,470,46,6), roi_back=(790,408,40,6), mode="default", name="guild_store")
 
 
 	# Image Rule Assets
@@ -112,6 +114,8 @@ class RichManAssets:
 	I_HONOR_BLACK = RuleImage(roi_front=(645,406,100,100), roi_back=(145,96,883,491), threshold=0.8, method="Template matching", file="./tasks/RichMan/mall/honor/honor_honor_black.png")
 	# 三星白蛋 
 	I_HONOR_WHITE = RuleImage(roi_front=(424,399,100,100), roi_back=(155,127,841,388), threshold=0.8, method="Template matching", file="./tasks/RichMan/mall/honor/honor_honor_white.png")
+	# 售罄，判斷是否滑動到已售完的區域 
+	I_HONOR_SWIPE_CHECK = RuleImage(roi_front=(220,98,50,30), roi_back=(140,90,900,430), threshold=0.8, method="Template matching", file="./tasks/RichMan/mall/honor/honor_honor_swipe_check.png")
 
 
 	# Ocr Rule Assets
@@ -236,31 +240,31 @@ class RichManAssets:
 	# 永生之海 
 	I_SCA_PICTURE_BOOK = RuleImage(roi_front=(990,446,159,38), roi_back=(953,162,228,376), threshold=0.8, method="Template matching", file="./tasks/RichMan/mall/scales/scales_sca_picture_book.png")
 	# 土蜘蛛 
-	I_SCA_DEMON_BOSS_TZZ = RuleImage(roi_front=(586,499,112,126), roi_back=(192,122,904,516), threshold=0.8, method="Template matching", file="./tasks/RichMan/mall/scales/scales_sca_demon_boss_tzz.png")
+	I_SCA_DEMON_BOSS_TZZ = RuleImage(roi_front=(577,579,120,36), roi_back=(192,122,904,516), threshold=0.8, method="Template matching", file="./tasks/RichMan/mall/scales/scales_sca_demon_boss_tzz.png")
 	# 胧车 
-	I_SCA_DEMON_BOSS_LC = RuleImage(roi_front=(921,206,123,153), roi_back=(192,122,904,516), threshold=0.8, method="Template matching", file="./tasks/RichMan/mall/scales/scales_sca_demon_boss_lc.png")
+	I_SCA_DEMON_BOSS_LC = RuleImage(roi_front=(395,579,120,36), roi_back=(192,122,904,516), threshold=0.8, method="Template matching", file="./tasks/RichMan/mall/scales/scales_sca_demon_boss_lc.png")
 	# 荒骷髅 
-	I_SCA_DEMON_BOSS_HKL = RuleImage(roi_front=(686,239,131,121), roi_back=(192,122,904,516), threshold=0.6, method="Template matching", file="./tasks/RichMan/mall/scales/scales_sca_demon_boss_hkl.png")
+	I_SCA_DEMON_BOSS_HKL = RuleImage(roi_front=(215,579,120,36), roi_back=(192,122,904,516), threshold=0.8, method="Template matching", file="./tasks/RichMan/mall/scales/scales_sca_demon_boss_hkl.png")
 	# 地震鲶 
-	I_SCA_DEMON_BOSS_DZN = RuleImage(roi_front=(235,191,141,169), roi_back=(192,122,904,516), threshold=0.8, method="Template matching", file="./tasks/RichMan/mall/scales/scales_sca_demon_boss_dzn.png")
+	I_SCA_DEMON_BOSS_DZN = RuleImage(roi_front=(933,359,120,36), roi_back=(192,122,904,516), threshold=0.8, method="Template matching", file="./tasks/RichMan/mall/scales/scales_sca_demon_boss_dzn.png")
 	# 蜃气楼 
-	I_SCA_DEMON_BOSS_SQL = RuleImage(roi_front=(464,193,136,160), roi_back=(192,122,904,516), threshold=0.8, method="Template matching", file="./tasks/RichMan/mall/scales/scales_sca_demon_boss_sql.png")
+	I_SCA_DEMON_BOSS_SQL = RuleImage(roi_front=(755,359,120,36), roi_back=(192,122,904,516), threshold=0.8, method="Template matching", file="./tasks/RichMan/mall/scales/scales_sca_demon_boss_sql.png")
 	# 鬼灵歌姬 
-	I_SCA_DEMON_BOSS_GLGJ = RuleImage(roi_front=(907,476,141,141), roi_back=(192,122,904,516), threshold=0.8, method="Template matching", file="./tasks/RichMan/mall/scales/scales_sca_demon_boss_glgj.png")
+	I_SCA_DEMON_BOSS_GLGJ = RuleImage(roi_front=(577,359,120,36), roi_back=(192,122,904,516), threshold=0.8, method="Template matching", file="./tasks/RichMan/mall/scales/scales_sca_demon_boss_glgj.png")
 	# 夜荒魂 
-	I_SCA_DEMON_BOSS_YHH = RuleImage(roi_front=(705,517,100,100), roi_back=(192,122,904,516), threshold=0.8, method="Template matching", file="./tasks/RichMan/mall/scales/scales_sca_demon_boss_yhh.png")
+	I_SCA_DEMON_BOSS_YHH = RuleImage(roi_front=(395,359,120,36), roi_back=(192,122,904,516), threshold=0.8, method="Template matching", file="./tasks/RichMan/mall/scales/scales_sca_demon_boss_yhh.png")
 	# 稻荷穗箭 
-	I_SCA_DEMON_BOSS_DHSJ = RuleImage(roi_front=(254,252,100,100), roi_back=(192,122,904,516), threshold=0.8, method="Template matching", file="./tasks/RichMan/mall/scales/scales_sca_demon_boss_dhsj.png")
+	I_SCA_DEMON_BOSS_DHSJ = RuleImage(roi_front=(215,139,120,36), roi_back=(192,122,904,516), threshold=0.8, method="Template matching", file="./tasks/RichMan/mall/scales/scales_sca_demon_boss_dhsj.png")
 	# 纺缘锤 
-	I_SCA_DEMON_BOSS_FYC = RuleImage(roi_front=(480,251,100,100), roi_back=(192,122,904,516), threshold=0.8, method="Template matching", file="./tasks/RichMan/mall/scales/scales_sca_demon_boss_fyc.png")
+	I_SCA_DEMON_BOSS_FYC = RuleImage(roi_front=(395,139,120,36), roi_back=(192,122,904,516), threshold=0.8, method="Template matching", file="./tasks/RichMan/mall/scales/scales_sca_demon_boss_fyc.png")
 	# 月之石 
-	I_SCA_DEMON_BOSS_YZS = RuleImage(roi_front=(709,252,100,100), roi_back=(192,122,904,516), threshold=0.8, method="Template matching", file="./tasks/RichMan/mall/scales/scales_sca_demon_boss_yzs.png")
+	I_SCA_DEMON_BOSS_YZS = RuleImage(roi_front=(577,139,120,36), roi_back=(192,122,904,516), threshold=0.8, method="Template matching", file="./tasks/RichMan/mall/scales/scales_sca_demon_boss_yzs.png")
 	# 预言星盘 
-	I_SCA_DEMON_BOSS_YYXP = RuleImage(roi_front=(932,249,100,100), roi_back=(192,122,904,516), threshold=0.8, method="Template matching", file="./tasks/RichMan/mall/scales/scales_sca_demon_boss_yyxp.png")
+	I_SCA_DEMON_BOSS_YYXP = RuleImage(roi_front=(755,139,120,36), roi_back=(192,122,904,516), threshold=0.8, method="Template matching", file="./tasks/RichMan/mall/scales/scales_sca_demon_boss_yyxp.png")
 	# 天羽羽斩 
-	I_SCA_DEMON_BOSS_TYYZ = RuleImage(roi_front=(255,518,100,100), roi_back=(192,122,904,516), threshold=0.8, method="Template matching", file="./tasks/RichMan/mall/scales/scales_sca_demon_boss_tyyz.png")
+	I_SCA_DEMON_BOSS_TYYZ = RuleImage(roi_front=(933,139,120,36), roi_back=(192,122,904,516), threshold=0.8, method="Template matching", file="./tasks/RichMan/mall/scales/scales_sca_demon_boss_tyyz.png")
 	# 八咫镜 
-	I_SCA_DEMON_BOSS_BZJ = RuleImage(roi_front=(480,518,100,100), roi_back=(192,122,904,516), threshold=0.8, method="Template matching", file="./tasks/RichMan/mall/scales/scales_sca_demon_boss_bzj.png")
+	I_SCA_DEMON_BOSS_BZJ = RuleImage(roi_front=(215,359,120,36), roi_back=(192,122,904,516), threshold=0.8, method="Template matching", file="./tasks/RichMan/mall/scales/scales_sca_demon_boss_bzj.png")
 	# 永生之海第一个选择 
 	I_SCA_SELECT_1 = RuleImage(roi_front=(189,519,113,51), roi_back=(189,519,113,51), threshold=0.8, method="Template matching", file="./tasks/RichMan/mall/scales/scales_sca_select_1.png")
 	# description 
@@ -277,15 +281,15 @@ class RichManAssets:
 
 	# Ocr Rule Assets
 	# 蛇皮剩余可买的 
-	O_SCA_NUMBER_OROCHI = RuleOcr(roi=(40,318,33,25), area=(40,318,33,25), mode="Digit", method="Default", keyword="", name="sca_number_orochi")
+	O_SCA_NUMBER_OROCHI = RuleOcr(roi=(43,319,28,18), area=(43,319,28,18), mode="Digit", method="Default", keyword="", name="sca_number_orochi")
 	# 首领御魂剩余可买的 
 	O_SCA_NUMBER_DEMON = RuleOcr(roi=(625,321,27,20), area=(625,321,27,20), mode="Digit", method="Default", keyword="", name="sca_number_demon")
 	# 永生之海 
-	O_SCA_NUMBER_SEA = RuleOcr(roi=(919,321,37,23), area=(919,321,37,23), mode="Digit", method="Default", keyword="", name="sca_number_sea")
+	O_SCA_NUMBER_SEA = RuleOcr(roi=(925,320,30,22), area=(925,320,30,22), mode="Digit", method="Default", keyword="", name="sca_number_sea")
 	# 多少号位 
-	O_SCA_DEMON_POSTION = RuleOcr(roi=(960,244,88,41), area=(960,244,88,41), mode="Single", method="Default", keyword="", name="sca_demon_postion")
+	O_SCA_DEMON_POSTION = RuleOcr(roi=(950,246,110,36), area=(950,246,110,36), mode="Single", method="Default", keyword="", name="sca_demon_postion")
 	# 樸素的御魂 
-	O_SCA_RES_OROCHI = RuleOcr(roi=(566,9,126,37), area=(566,9,126,37), mode="DigitCounter", method="Default", keyword="", name="sca_res_orochi")
+	O_SCA_RES_OROCHI = RuleOcr(roi=(500,10,135,36), area=(500,10,135,36), mode="DigitCounter", method="Default", keyword="", name="sca_res_orochi")
 	# 首领御魂數量 
 	O_SCA_RES_DEMON = RuleOcr(roi=(909,10,100,35), area=(909,10,100,35), mode="Digit", method="Default", keyword="", name="sca_res_demon")
 	# 永生之海 
@@ -328,25 +332,25 @@ class RichManAssets:
 	# 黑蛋 
 	I_S_BLACK = RuleImage(roi_front=(588,143,78,83), roi_back=(205,143,844,402), threshold=0.9, method="Template matching", file="./tasks/RichMan/shrine/shrine_s_black.png")
 	# description 
-	I_S_BUY_BLACK = RuleImage(roi_front=(777,508,173,60), roi_back=(777,508,173,60), threshold=0.8, method="Template matching", file="./tasks/RichMan/shrine/shrine_s_buy_black.png")
+	I_S_BUY_BLACK = RuleImage(roi_front=(551,515,88,63), roi_back=(530,495,130,100), threshold=0.8, method="Template matching", file="./tasks/RichMan/shrine/shrine_s_buy_black.png")
 	# description 
-	I_S_BUY_WHITE_FIVE = RuleImage(roi_front=(778,512,177,56), roi_back=(778,512,177,56), threshold=0.8, method="Template matching", file="./tasks/RichMan/shrine/shrine_s_buy_white_five.png")
+	I_S_BUY_WHITE_FIVE = RuleImage(roi_front=(551,515,88,63), roi_back=(530,495,130,100), threshold=0.8, method="Template matching", file="./tasks/RichMan/shrine/shrine_s_buy_white_five.png")
 	# description 
-	I_S_BUY_WHITE_FOUR = RuleImage(roi_front=(779,507,173,64), roi_back=(779,507,173,64), threshold=0.8, method="Template matching", file="./tasks/RichMan/shrine/shrine_s_buy_white_four.png")
+	I_S_BUY_WHITE_FOUR = RuleImage(roi_front=(551,560,88,63), roi_back=(530,540,130,100), threshold=0.8, method="Template matching", file="./tasks/RichMan/shrine/shrine_s_buy_white_four.png")
 	# description 
-	I_S_CONFIRM_WHITE_FIVE = RuleImage(roi_front=(554,522,174,61), roi_back=(520,416,220,193), threshold=0.8, method="Template matching", file="./tasks/RichMan/shrine/shrine_s_confirm_white_five.png")
+	I_S_CONFIRM_WHITE_FIVE = RuleImage(roi_front=(551,515,88,63), roi_back=(530,495,130,100), threshold=0.8, method="Template matching", file="./tasks/RichMan/shrine/shrine_s_confirm_white_five.png")
 	# description 
-	I_S_CONFIRM_WHITE_FOUR = RuleImage(roi_front=(548,486,176,62), roi_back=(509,404,252,231), threshold=0.8, method="Template matching", file="./tasks/RichMan/shrine/shrine_s_confirm_white_four.png")
+	I_S_CONFIRM_WHITE_FOUR = RuleImage(roi_front=(551,560,88,63), roi_back=(530,540,130,100), threshold=0.8, method="Template matching", file="./tasks/RichMan/shrine/shrine_s_confirm_white_four.png")
 	# description 
-	I_S_CONFIRM_BLACK = RuleImage(roi_front=(547,496,180,62), roi_back=(532,426,214,184), threshold=0.8, method="Template matching", file="./tasks/RichMan/shrine/shrine_s_confirm_black.png")
+	I_S_CONFIRM_BLACK = RuleImage(roi_front=(551,515,88,63), roi_back=(530,495,130,100), threshold=0.8, method="Template matching", file="./tasks/RichMan/shrine/shrine_s_confirm_black.png")
 	# description 
-	I_S_BUY_UP = RuleImage(roi_front=(762,412,56,54), roi_back=(762,412,56,54), threshold=0.8, method="Template matching", file="./tasks/RichMan/shrine/shrine_s_buy_up.png")
+	I_S_BUY_UP = RuleImage(roi_front=(752,437,68,64), roi_back=(735,420,100,100), threshold=0.8, method="Template matching", file="./tasks/RichMan/shrine/shrine_s_buy_up.png")
 	# description 
-	I_S_CHECK_BLACK = RuleImage(roi_front=(811,225,108,178), roi_back=(811,225,108,178), threshold=0.8, method="Template matching", file="./tasks/RichMan/shrine/shrine_s_check_black.png")
+	I_S_CHECK_BLACK = RuleImage(roi_front=(595,220,92,92), roi_back=(560,190,160,150), threshold=0.8, method="Template matching", file="./tasks/RichMan/shrine/shrine_s_check_black.png")
 	# description 
-	I_S_CHECK_WHITE_FIVE = RuleImage(roi_front=(810,222,109,182), roi_back=(810,222,109,182), threshold=0.8, method="Template matching", file="./tasks/RichMan/shrine/shrine_s_check_white_five.png")
+	I_S_CHECK_WHITE_FIVE = RuleImage(roi_front=(595,220,92,92), roi_back=(560,190,160,150), threshold=0.8, method="Template matching", file="./tasks/RichMan/shrine/shrine_s_check_white_five.png")
 	# description 
-	I_S_CHECK_WHITE_FOUR = RuleImage(roi_front=(808,222,113,181), roi_back=(808,222,113,181), threshold=0.8, method="Template matching", file="./tasks/RichMan/shrine/shrine_s_check_white_four.png")
+	I_S_CHECK_WHITE_FOUR = RuleImage(roi_front=(595,175,92,92), roi_back=(560,145,160,150), threshold=0.8, method="Template matching", file="./tasks/RichMan/shrine/shrine_s_check_white_four.png")
 	# description 
 	I_CENTER1 = RuleImage(roi_front=(1101,621,48,51), roi_back=(1072,596,100,100), threshold=0.8, method="Template matching", file="./tasks/RichMan/shrine/shrine_center1.png")
 	# description 
