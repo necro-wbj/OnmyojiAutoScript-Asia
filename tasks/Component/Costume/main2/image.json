@@ -38,8 +38,8 @@
   {
     "itemName": "pet_house_2",
     "imageName": "main2_pet_house_2.png",
-    "roiFront": "1243,458,29,40",
-    "roiBack": "1198,396,81,147",
+    "roiFront": "1230,510,40,40",
+    "roiBack": "1170,450,110,160",
     "method": "Template matching",
     "threshold": 0.8,
     "description": "description"

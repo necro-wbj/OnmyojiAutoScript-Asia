@@ -1,0 +1,47 @@
+[
+  {
+    "itemName": "check_main_16",
+    "imageName": "main16_check_main_16.png",
+    "roiFront": "260,168,80,54",
+    "roiBack": "180,100,240,180",
+    "method": "Template matching",
+    "threshold": 0.8,
+    "description": "狐栖归处庭院判定"
+  },
+  {
+    "itemName": "main_goto_exploration_16",
+    "imageName": "main16_main_goto_exploration_16.png",
+    "roiFront": "711,230,68,48",
+    "roiBack": "661,180,168,148",
+    "method": "Template matching",
+    "threshold": 0.58,
+    "description": "探索"
+  },
+  {
+    "itemName": "main_goto_summon_16",
+    "imageName": "main16_main_goto_summon_16.png",
+    "roiFront": "962,200,68,80",
+    "roiBack": "912,150,168,180",
+    "method": "Template matching",
+    "threshold": 0.65,
+    "description": "召唤屋"
+  },
+  {
+    "itemName": "main_goto_town_16",
+    "imageName": "main16_main_goto_town_16.png",
+    "roiFront": "1008,342,28,42",
+    "roiBack": "958,292,128,142",
+    "method": "Template matching",
+    "threshold": 0.8,
+    "description": "町中"
+  },
+  {
+    "itemName": "pet_house_16",
+    "imageName": "main16_pet_house_16.png",
+    "roiFront": "1256,402,20,58",
+    "roiBack": "1210,340,70,140",
+    "method": "Template matching",
+    "threshold": 0.8,
+    "description": "宠物屋"
+  }
+]

@@ -11,19 +11,19 @@
   {
     "itemName": "main_goto_exploration_4",
     "imageName": "main4_main_goto_exploration_4.png",
-    "roiFront": "439,234,32,48",
-    "roiBack": "150,201,847,100",
+    "roiFront": "422,248,68,24",
+    "roiBack": "372,198,168,124",
     "method": "Template matching",
-    "threshold": 0.8,
+    "threshold": 0.68,
     "description": "description"
   },
   {
     "itemName": "main_goto_summon_4",
     "imageName": "main4_main_goto_summon_4.png",
-    "roiFront": "959,215,41,62",
-    "roiBack": "556,187,659,100",
+    "roiFront": "963,205,38,80",
+    "roiBack": "913,155,138,180",
     "method": "Template matching",
-    "threshold": 0.8,
+    "threshold": 0.71,
     "description": ""
   },
   {
@@ -38,8 +38,8 @@
   {
     "itemName": "pet_house_4",
     "imageName": "main4_pet_house_4.png",
-    "roiFront": "977,387,29,40",
-    "roiBack": "922,371,241,73",
+    "roiFront": "956,377,68,56",
+    "roiBack": "906,327,168,156",
     "method": "Template matching",
     "threshold": 0.8,
     "description": "description"

@@ -34,7 +34,7 @@
 ---
 
 ## 為何有 OASA？
-- 本專案以 **OAS（OnmyojiAutoScript, 陸服）** 為上游，針對 **亞洲服** 的界面、文本與活動節奏做適配與調整。
+- 本專案以 **OAS（[OnmyojiAutoScript](https://github.com/nearaura/OnmyojiAutoScript), 陸服）** 為上游，針對 **亞洲服** 的界面、文本與活動節奏做適配與調整。
 - 若你來自上游，基本用法與文檔一致；如遇亞洲服特有差異，請先看本文的「差異與限制」。
 
 ---
@@ -61,6 +61,7 @@
 - **文字/資產適配**：亞洲服界面文案、資源命名與陸服略有不同，已逐步覆蓋；如遇識別不到或跳轉錯誤，請附截圖回報。  
 - **活動節奏**：亞洲服活動檔期常與陸服不同，限時活動支援以「當期實測」為準。  
 - **預設配置**：預設伺服區與語系以亞洲服為主；如需跑陸服請回上游。  
+- **探索繪卷模式**：探索結束時，突破票數達到設定門檻會立即將個人突破排入待執行任務，忽略個人突破的固定執行時間；未達門檻或未啟用繪卷模式時，維持原排程。
 - **尚待完善**：少量低頻功能仍在比對修正中，歡迎提交 PR/Issue 協力完善。
 
 ### 🛠 實現邏輯的調整與優化（摘錄）
@@ -70,6 +71,13 @@
 - **日誌與診斷**：細化執行結果碼與錯誤訊息，便於快速回報與定位問題。  
 
 > 若你有更佳的策略（例如某副本的更穩流程/更快判斷），歡迎 PR 以具體改動為準確依據。
+
+### 近期更新（2026-12-07）
+- **庭院外觀（Costume）**：依實機截圖重做亞服庭院外觀模板（探索／召喚／町中／寵物屋燈籠與標示），並補上外觀 14、15、16 的選項與模板（取自上游）。
+  - 實機逐一點擊（町中、探索、召喚、寵物屋）通過：預設、1 織夢蓮庭、2 瓊夜淬光、7 盛夏幽庭、9 緣結之庭、10 望月幽庭。
+  - 已知問題：4 水墨世界、5 楓色秋庭的寵物屋入口仍點不到，其餘三個入口正常。
+  - 尚未實機點擊驗證：11 冶武兵道、13 雲景閬苑、15 茨心樂園、16 狐棲歸處（離線截圖比對皆過門檻）。
+  - 沒有的外觀（3、6、8、12、14、17）沿用上游模板，未實測；17 為上游 GIF 多幀模板，本分支尚無對應機制。
 
 ### 近期更新（2026-06-14）
 - **RichMan 商城穩定性**：調整多個商店入口、側欄切頁、商品模板 ROI 與 OCR 區域，降低誤判與重複點擊。
@@ -133,7 +141,7 @@ OAS 基於碧藍航線腳本 [AzurLaneAutoScript](https://github.com/LmeSzinc/Az
 ---
 
 ## 相關項目 Relative Repositories
-- [OAS（陸服版）](https://github.com/runhey/OnmyojiAutoScript/tree/dev)：陰陽師陸服自動化腳本  
+- [OAS（陸服版）](https://github.com/nearaura/OnmyojiAutoScript)：陰陽師陸服自動化腳本（原庫備份倉庫，本專案同步來源）  
 - [Alas](https://github.com/LmeSzinc/AzurLaneAutoScript)：碧藍航線自動化腳本  
 - [SRC](https://github.com/LmeSzinc/StarRailCopilot)：星穹鐵道腳本（下一代 Alas 框架）  
 - [OASX](https://github.com/runhey/OASX)：與 OAS 對接的全平台 GUI  
@@ -156,34 +164,35 @@ Discord：<https://discord.gg/zNRdjZNmzZ>
 
 ## 任務狀態總覽 Task Status
 
-> 最後更新：2026-06-14  
-> PASS 正常可用　PENDING 部分可用 / 待驗證　FAIL 已知問題 / 不可用
+> 最後更新：2026-12-07  
+> PASS 正常可用　PENDING 部分可用 / 待驗證　FAIL 已知問題 / 不可用  
+> 日期以近期實機排程日誌為準
 
 ### 日常任务
 
 | 任务名称 | 状态 | 说明 / 正常执行时间 |
 |---|---|---|
-| DailyTrifles（每日琐事） | PASS | 2026/07/12 PASS |
-| AreaBoss（地域鬼王） | PASS | 2026/07/12 PASS |
+| DailyTrifles（每日琐事） | PASS | 2026/12/06 PASS |
+| AreaBoss（地域鬼王） | PASS | 2026/12/06 PASS |
 | GoldYoukai（金币妖怪） | PENDING | 待验证 |
 | ExperienceYoukai（经验妖怪） | PENDING | 待验证 |
 | Nian（年兽） | PENDING | 待验证 |
-| TalismanPass（花合战） | PASS | 2026/07/12 PASS |
-| DemonEncounter（逢魔之时） | PASS | 2026/07/12 PASS |
+| TalismanPass（花合战） | PASS | 2026/12/06 PASS |
+| DemonEncounter（逢魔之时） | PASS | 2026/12/06 PASS |
 | Pets（小猫咪） | PENDING | 待验证 |
 | SoulsTidy（御魂整理） | PASS | 2026/06/14 PASS |
 | Delegation（式神委派） | PENDING | 待验证 |
-| WantedQuests（悬赏封印） | PASS | 2026/07/12 PASS |
+| WantedQuests（悬赏封印） | PASS | 2026/12/06 PASS |
 | Tako（石距） | PENDING | 待验证 |
 
 ### 御魂副本
 
 | 任务名称 | 状态 | 说明 / 正常执行时间 |
 |---|---|---|
-| Orochi（八岐大蛇） | PASS | 2026/11/10 PASS |
+| Orochi（八岐大蛇） | PASS | 2026/12/06 PASS |
 | Sougenbi（业原火） | PENDING | 待验证 |
 | FallenSun（日轮之陨） | PENDING | 待验证 |
-| EternitySea（永生之海） | PENDING | 待验证 |
+| EternitySea（永生之海） | PASS | 2026/12/04 PASS |
 | SixRealms（六道之门） | PENDING | 待验证 |
 
 ### 肝帝专属
@@ -194,7 +203,7 @@ Discord：<https://discord.gg/zNRdjZNmzZ>
 | EvoZone（觉醒副本） | PENDING | 待验证 |
 | GoryouRealm（御灵之境） | PENDING | 待验证 |
 | Exploration（探索） | PENDING | 待验证 |
-| Hyakkiyakou（百鬼夜行） | PASS | 2026/06/14 PASS |
+| Hyakkiyakou（百鬼夜行） | PASS | 2026/12/06 PASS |
 | HeroTest（英杰试炼） | PENDING | 待验证 |
 | FindJade（寻找协作任务） | PENDING | 待验证 |
 | MemoryScrolls（绘卷） | PENDING | 待验证 |
@@ -203,27 +212,27 @@ Discord：<https://discord.gg/zNRdjZNmzZ>
 
 | 任务名称 | 状态 | 说明 / 正常执行时间 |
 |---|---|---|
-| KekkaiUtilize（结界蹭卡） | PASS | 2026/07/12 PASS |
-| KekkaiActivation（结界挂卡） | PASS | 2026/07/12 PASS |
-| RealmRaid（个人突破） | PASS | 2026/07/12 PASS |
-| RyouToppa（寮突破） | PASS | 2026/07/12 PASS |
+| KekkaiUtilize（结界蹭卡） | PASS | 2026/12/07 PASS |
+| KekkaiActivation（结界挂卡） | PASS | 2026/12/07 PASS |
+| RealmRaid（个人突破） | PASS | 2026/12/06 PASS |
+| RyouToppa（寮突破） | PASS | 2026/12/07 PASS |
 | Dokan（道馆） | PENDING | 待验证 |
 | CollectiveMissions（集体任务） | PENDING | 待验证 |
-| Hunt（狩猎战） | PASS | 2026/07/12 PASS |
+| Hunt（狩猎战） | PASS | 2026/12/06 PASS |
 | AbyssShadows（狭间暗域） | PENDING | 待验证 |
-| GuildBanquet（寮宴会） | PASS | 2026/07/12 PASS |
+| GuildBanquet（寮宴会） | PASS | 2026/12/06 PASS |
 | DemonRetreat（首领退治） | PENDING | 待验证 |
 
 ### 每周任务
 
 | 任务名称 | 状态 | 说明 / 正常执行时间 |
 |---|---|---|
-| TrueOrochi（真八岐大蛇） | PASS | 2026/06/13 PASS |
-| RichMan（大富翁） | PASS | 2026/07/12 PASS |
-| Secret（秘闻副本） | PASS | 2026/07/12 PASS |
-| WeeklyTrifles（每周琐事） | PASS | 2026/07/12 FIX PASS |
+| TrueOrochi（真八岐大蛇） | PASS | 2026/12/06 PASS |
+| RichMan（大富翁） | PASS | 2026/12/07 PASS |
+| Secret（秘闻副本） | PASS | 2026/12/03 PASS |
+| WeeklyTrifles（每周琐事） | PASS | 2026/12/06 PASS |
 | MysteryShop（神秘商店） | PENDING | 待验证 |
-| Duel（斗技） | PASS | 2026/07/12 PASS |
+| Duel（斗技） | PASS | 2026/12/05 PASS |
 
 ### 限时活动
 

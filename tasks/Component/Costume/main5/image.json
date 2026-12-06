@@ -20,10 +20,10 @@
   {
     "itemName": "main_goto_summon_5",
     "imageName": "main5_main_goto_summon_5.png",
-    "roiFront": "1072,171,58,62",
-    "roiBack": "532,151,659,100",
+    "roiFront": "1080,165,44,80",
+    "roiBack": "1030,115,144,180",
     "method": "Template matching",
-    "threshold": 0.7,
+    "threshold": 0.71,
     "description": ""
   },
   {
@@ -38,8 +38,8 @@
   {
     "itemName": "pet_house_5",
     "imageName": "main5_pet_house_5.png",
-    "roiFront": "1135,533,29,40",
-    "roiBack": "1008,512,241,73",
+    "roiFront": "1157,473,26,24",
+    "roiBack": "1057,373,223,224",
     "method": "Template matching",
     "threshold": 0.8,
     "description": "description"

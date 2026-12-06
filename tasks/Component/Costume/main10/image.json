@@ -2,8 +2,8 @@
   {
     "itemName": "check_main_10",
     "imageName": "main10_check_main_10.png",
-    "roiFront": "725,125,134,42",
-    "roiBack": "149,109,1099,100",
+    "roiFront": "752,250,100,60",
+    "roiBack": "692,190,220,180",
     "method": "Template matching",
     "threshold": 0.8,
     "description": "description"
@@ -11,19 +11,19 @@
   {
     "itemName": "main_goto_exploration_10",
     "imageName": "main10_main_goto_exploration_10.png",
-    "roiFront": "444,170,31,30",
-    "roiBack": "193,143,904,66",
+    "roiFront": "432,166,68,24",
+    "roiBack": "382,116,168,124",
     "method": "Template matching",
-    "threshold": 0.6,
+    "threshold": 0.74,
     "description": "description"
   },
   {
     "itemName": "main_goto_summon_10",
     "imageName": "main10_main_goto_summon_10.png",
-    "roiFront": "899,139,35,29",
-    "roiBack": "515,115,623,68",
+    "roiFront": "876,115,68,80",
+    "roiBack": "826,65,168,180",
     "method": "Template matching",
-    "threshold": 0.6,
+    "threshold": 0.66,
     "description": ""
   },
   {

@@ -11,35 +11,35 @@
   {
     "itemName": "main_goto_exploration_11",
     "imageName": "main11_main_goto_exploration_11.png",
-    "roiFront": "522,113,21,34",
-    "roiBack": "192,105,904,66",
+    "roiFront": "533,138,26,24",
+    "roiBack": "483,88,126,124",
     "method": "Template matching",
-    "threshold": 0.6,
+    "threshold": 0.74,
     "description": "description"
   },
   {
     "itemName": "main_goto_summon_11",
     "imageName": "main11_main_goto_summon_11.png",
-    "roiFront": "946,111,20,37",
-    "roiBack": "500,102,623,68",
+    "roiFront": "932,144,68,32",
+    "roiBack": "882,94,168,132",
     "method": "Template matching",
-    "threshold": 0.6,
+    "threshold": 0.8,
     "description": ""
   },
   {
     "itemName": "main_goto_town_11",
     "imageName": "main11_main_goto_town_11.png",
-    "roiFront": "703,169,35,20",
-    "roiBack": "262,145,999,78",
+    "roiFront": "686,164,68,32",
+    "roiBack": "636,114,168,132",
     "method": "Template matching",
-    "threshold": 0.7,
+    "threshold": 0.78,
     "description": "町中"
   },
   {
     "itemName": "pet_house_11",
     "imageName": "main11_pet_house_11.png",
-    "roiFront": "966,323,29,29",
-    "roiBack": "724,295,440,69",
+    "roiFront": "975,338,26,24",
+    "roiBack": "925,288,126,124",
     "method": "Template matching",
     "threshold": 0.8,
     "description": "宠物室"

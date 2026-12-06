@@ -11,19 +11,19 @@
   {
     "itemName": "main_goto_exploration_9",
     "imageName": "main9_main_goto_exploration_9.png",
-    "roiFront": "553,107,31,30",
-    "roiBack": "234,98,904,68",
+    "roiFront": "560,96,20,48",
+    "roiBack": "510,46,120,148",
     "method": "Template matching",
-    "threshold": 0.3,
+    "threshold": 0.73,
     "description": "description"
   },
   {
     "itemName": "main_goto_summon_9",
     "imageName": "main9_main_goto_summon_9.png",
-    "roiFront": "970,210,35,29",
-    "roiBack": "609,194,623,68",
+    "roiFront": "978,219,20,32",
+    "roiBack": "928,169,120,132",
     "method": "Template matching",
-    "threshold": 0.25,
+    "threshold": 0.7,
     "description": ""
   },
   {
