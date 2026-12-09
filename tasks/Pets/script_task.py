@@ -12,6 +12,7 @@ from tasks.Pets.config import PetsConfig
 from tasks.Orochi.script_task import ScriptTask as OrochiScriptTask
 from tasks.Orochi.config import Layer
 from tasks.Component.SwitchSoul.switch_soul import SwitchSoul
+from module.base.timer import Timer
 
 import time
 
@@ -22,10 +23,15 @@ class ScriptTask(OrochiScriptTask, GameUi, PetsAssets, SwitchSoul):
         self.ui_goto(page_main)
         con: PetsConfig = self.config.pets.pets_config
         # 进入
+        timer = Timer(10).start()
         while 1:
             self.screenshot()
             if self.appear(self.I_PET_FEAST):
                 break
+            if timer.reached():
+                logger.warning('Enter Pets timeout')
+                self.set_next_run(task='Pets', success=False, finish=False)
+                raise TaskEnd('Pets')
             if self.appear_then_click(self.I_PET_HOUSE, interval=1):
                 continue
             if self.appear_then_click(self.I_PET_CLAW, interval=1):
