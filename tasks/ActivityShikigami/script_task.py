@@ -97,9 +97,9 @@ class ScriptTask(GameUi, BaseActivity, SwitchSoul, ActivityShikigamiAssets):
     page_map: dict[str, game.Page] = {
         'pass': game.page_climb_act_pass,
         'ap': game.page_climb_act_ap,
-        # 亞服活動尚未支援 boss / ap100, 先註解 (run_sequence 裡寫了也會自動略過)
+        'ap100': game.page_climb_act_ap100,
+        # 亞服活動尚未支援 boss, 先註解 (run_sequence 裡寫了也會自動略過)
         # 'boss': game.page_climb_act_boss,
-        # 'ap100': game.page_climb_act_ap100,
     }
     run_idx: int = 0
     conf: ActivityShikigami = None
@@ -139,7 +139,7 @@ class ScriptTask(GameUi, BaseActivity, SwitchSoul, ActivityShikigamiAssets):
                     self.goto_act()
                 # 最终爬塔界面
                 # case game.page_climb_act_pass | game.page_climb_act_ap | game.page_climb_act_ap100 | game.page_climb_act_boss:
-                case game.page_climb_act_pass | game.page_climb_act_ap:
+                case game.page_climb_act_pass | game.page_climb_act_ap | game.page_climb_act_ap100:
                     self.switch_soul(self.conf.switch_soul_config)
                     self.lock_team(self.conf.general_battle)
                     self.check_tickets_enough()
@@ -164,7 +164,7 @@ class ScriptTask(GameUi, BaseActivity, SwitchSoul, ActivityShikigamiAssets):
     def start_battle(self):
         # 先识别是否在挑战界面, 不在则交给上层处理
         # if not self.wait_until_appear(self.O_FIRE, wait_time=3):  # 原本用 OCR 认「挑戰」, 改用图片 I_FIRE
-        if not self.wait_until_appear(self.I_FIRE, wait_time=3):
+        if not self.wait_until_appear(self.fire_button, wait_time=3):
             logger.warning(f'Detect fire fail, try reidentify')
             return
         # 点击战斗前随机休息
@@ -194,7 +194,7 @@ class ScriptTask(GameUi, BaseActivity, SwitchSoul, ActivityShikigamiAssets):
                 return
             # 点击挑战
             # if self.ocr_appear_click(self.O_FIRE, interval=2):  # 原本用 OCR
-            if self.appear_then_click(self.I_FIRE, interval=2):
+            if self.appear_then_click(self.fire_button, interval=2):
                 click_times += 1
                 logger.info(f'Try click fire, remain times[{max_times - click_times}]')
                 continue
@@ -224,7 +224,7 @@ class ScriptTask(GameUi, BaseActivity, SwitchSoul, ActivityShikigamiAssets):
                 break
             # 识别到挑战说明已经退出战斗
             # if ok_cnt > 0 and self.ocr_appear(self.O_FIRE):  # 原本用 OCR
-            if ok_cnt > 0 and self.appear(self.I_FIRE):
+            if ok_cnt > 0 and self.appear(self.fire_button):
                 return True
             # 失败
             if self.appear(self.I_FALSE):
@@ -308,20 +308,26 @@ class ScriptTask(GameUi, BaseActivity, SwitchSoul, ActivityShikigamiAssets):
             return
         self.put_check(Status.ALREADY_LOCK_TEAM, True)
         enable_preset = getattr(battle_conf, f"enable_{self.climb_type}_preset", False)
+        # 戰場攻佔、剎那試煉頁的陣容圖示位置與大小和古蹟演武頁不同, 要用各自的模板
+        lock_map = {
+            'pass': (self.I_PASS_LOCK, self.I_PASS_UNLOCK),
+            'ap100': (self.I_AP100_LOCK, self.I_AP100_UNLOCK),
+        }
+        lock, unlock = lock_map.get(self.climb_type, (self.I_LOCK, self.I_UNLOCK))
         if not enable_preset:
             logger.info(f'Lock {self.climb_type} team')
             while 1:
                 self.screenshot()
-                if self.appear_then_click(self.I_UNLOCK, interval=1):
+                if self.appear_then_click(unlock, interval=1):
                     continue
-                if self.appear(self.I_LOCK):
+                if self.appear(lock):
                     return
         logger.info(f'Unlock {self.climb_type} team')
         while 1:
             self.screenshot()
-            if self.appear_then_click(self.I_LOCK, interval=1):
+            if self.appear_then_click(lock, interval=1):
                 continue
-            if self.appear(self.I_UNLOCK):
+            if self.appear(unlock):
                 break
 
     def switch_buff(self, climb_conf: GeneralClimb):
@@ -383,23 +389,21 @@ class ScriptTask(GameUi, BaseActivity, SwitchSoul, ActivityShikigamiAssets):
         """
         logger.hr(f'Check {self.climb_type} tickets')
         # if not self.wait_until_appear(self.O_FIRE, wait_time=3):  # 原本用 OCR
-        if not self.wait_until_appear(self.I_FIRE, wait_time=3):
+        if not self.wait_until_appear(self.fire_button, wait_time=3):
             logger.warning(f'Detect fire fail, try reidentify')
             return
         self.screenshot()
         remain_times = 0
-        if self.climb_type == 'pass':
-            remain_times = self.O_REMAIN_AP_ACTIVITY2.ocr_digit(
-                _prepare_image_for_ocr(self.device.image, asset=self.O_REMAIN_AP_ACTIVITY2))
-        if self.climb_type == 'ap':
+        # 門票(戰場攻佔)與剎那試煉的剩餘數量在右上角, 壽司(古蹟演武)的剩餘次數在左上角
+        if self.climb_type in ('pass', 'ap100'):
             remain_times = self.O_REMAIN_AP.ocr_digit(
                 _prepare_image_for_ocr(self.device.image, asset=self.O_REMAIN_AP))
-        # 亞服活動尚未支援 boss / ap100, 先註解
+        if self.climb_type == 'ap':
+            remain_times = self.O_REMAIN_AP_ACTIVITY2.ocr_digit(
+                _prepare_image_for_ocr(self.device.image, asset=self.O_REMAIN_AP_ACTIVITY2))
+        # 亞服活動尚未支援 boss, 先註解
         # if self.climb_type == 'boss':
         #     _, remain_times, _ = self.O_REMAIN_BOSS.ocr_digit_counter(self.device.image)
-        # if self.climb_type == 'ap100':
-        #     remain_times = self.O_REMAIN_AP100.ocr_digit(
-        #         _prepare_image_for_ocr(self.device.image, asset=self.O_REMAIN_AP100))
         self.put_check(Status.NO_TICKETS, remain_times <= 0)
 
     def get_limit(self) -> int:
@@ -460,6 +464,11 @@ class ScriptTask(GameUi, BaseActivity, SwitchSoul, ActivityShikigamiAssets):
         timeout = Timer(30).start()
         while not timeout.reached():
             self.screenshot()
+            if self.appear(self.I_CHECK_SHI):
+                # page_main 的检查图会误判「拾此一瞬」活动主页, 此时已经在活动主页, 不需要再进入
+                logger.info('Already in activity main page, skip enter')
+                self.ui_current = game.page_climb_act
+                return
             if self.appear(self.I_SHI):
                 break
             if toggle_times >= max_toggle:
@@ -483,41 +492,14 @@ class ScriptTask(GameUi, BaseActivity, SwitchSoul, ActivityShikigamiAssets):
         # 不在活动页面时(例如刚换完御魂在式神录), 去活动的路径会经过庭院, 此时 page_main 的链接只会点 I_SHI,
         # 右侧图示轮播到别组就点不到, 所以先自行回到庭院并展开入口, 不依赖 page_main 的跳转链接
         activity_pages = (game.page_climb_act, game.page_climb_act_2, game.page_climb_act_pass,
-                          game.page_climb_act_ap, game.page_climb_act_buff, game.page_act_list_climb_act)
+                          game.page_climb_act_ap, game.page_climb_act_ap100, game.page_climb_act_buff,
+                          game.page_act_list_climb_act)
         current_page = self.ui_get_current_page(False)
         if current_page not in activity_pages:
             if current_page != game.page_main:
                 self.ui_goto(game.page_main, timeout=timeout)
             self.home_main()
-        if self.climb_type in ('pass', 'ap'):
-            self.enter_challenge_page(timeout=timeout)
         self.ui_goto(self.page_map[self.climb_type], timeout=timeout)
-
-    def enter_challenge_page(self, timeout: int = 45):
-        """
-        亞服票券/壽司是同一个挑战页, 进入后停在哪个状态不一定, 所以不能进去就直接当成某一页
-        点 I_BATTLE_1 进入后, 先确认 I_CHECK_BATTLE_1(挑战页标题), 再依 I_AP_ACTIVITY / I_AP 判断当前是票券还是壽司
-        之后由 ui_goto 通过 I_SWITCH 切到目标状态
-        """
-        challenge_pages = (game.page_climb_act_pass, game.page_climb_act_ap)
-        if self.ui_get_current_page(False) in challenge_pages:
-            return
-        self.ui_goto(game.page_climb_act_2, timeout=timeout)
-        timer = Timer(20).start()
-        while not timer.reached():
-            self.screenshot()
-            if self.appear(self.I_CHECK_BATTLE_1):
-                # 已在挑战页, 费用列载入较慢, 没判断到时继续等
-                # 同步当前页面, 否则 ui_goto 会误以为还在 page_climb_act_2
-                if self.appear(self.I_AP_ACTIVITY):
-                    self.ui_current = game.page_climb_act_pass
-                    return
-                if self.appear(self.I_AP):
-                    self.ui_current = game.page_climb_act_ap
-                    return
-                continue
-            self.appear_then_click(self.I_BATTLE_1, interval=2)
-        logger.warning('Enter challenge page timeout')
 
     def random_reward_click(self, exclude_click: list = None, click_now: bool = True) -> RuleClick:
         """
@@ -537,7 +519,7 @@ class ScriptTask(GameUi, BaseActivity, SwitchSoul, ActivityShikigamiAssets):
     @property
     def run_sequence(self) -> list[str]:
         """
-        实际执行的爬塔类型. 亞服活動尚未支援 boss / ap100, 配置里即使写了也自动略过
+        实际执行的爬塔类型. 亞服活動尚未支援 boss, 配置里即使写了也自动略过
         """
         sequence = self.conf.general_climb.run_sequence_v
         supported = [climb_type for climb_type in sequence if climb_type in self.page_map]
@@ -546,6 +528,11 @@ class ScriptTask(GameUi, BaseActivity, SwitchSoul, ActivityShikigamiAssets):
             skipped = [climb_type for climb_type in sequence if climb_type not in self.page_map]
             logger.warning(f'Climb type {skipped} is not supported yet, skip')
         return supported
+
+    @property
+    def fire_button(self):
+        # 剎那試煉頁的「挑戰」按鈕比其他挑戰頁小, 要用自己的模板
+        return self.I_AP100_FIRE if self.climb_type == 'ap100' else self.I_FIRE
 
     @property
     def climb_type(self) -> str:

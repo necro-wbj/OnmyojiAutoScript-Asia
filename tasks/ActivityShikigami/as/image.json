@@ -2,11 +2,11 @@
   {
     "itemName": "shi",
     "imageName": "as_shi.png",
-    "roiFront": "1183,222,47,38",
+    "roiFront": "1182,454,52,54",
     "roiBack": "1164,134,83,393",
     "method": "Template matching",
     "threshold": 0.7,
-    "description": "【城鎮主畫面】右側「拾光永恆」活動入口圖示，點擊進入活動主頁"
+    "description": "【城鎮主畫面】右側第 4 個（金色圖示）「拾此一瞬」活動入口，點擊進入活動主頁"
   },
   {
     "itemName": "check_shi",
@@ -15,97 +15,115 @@
     "roiBack": "130,5,190,70",
     "method": "Template matching",
     "threshold": 0.8,
-    "description": "【活動主頁檢查】左上標題「拾光永恆」，用來確認目前在活動主頁"
+    "description": "【活動主頁檢查】左上標題「拾此一瞬」，用來確認目前在活動主頁"
   },
   {
     "itemName": "battle",
     "imageName": "as_battle.png",
-    "roiFront": "321,176,77,98",
-    "roiBack": "269,107,342,315",
+    "roiFront": "818,460,96,54",
+    "roiBack": "760,430,200,110",
     "method": "Template matching",
     "threshold": 0.7,
-    "description": "【活動主頁】左側「戰鬥 迴響 瓦地」入口，點擊進入「互地迴響」頁面"
+    "description": "【活動主頁】右下「磐長故地 戰場」入口，點擊進入磐長故地地圖頁"
   },
   {
     "itemName": "check_battle",
     "imageName": "as_check_battle.png",
+    "roiFront": "592,8,135,36",
+    "roiBack": "560,0,200,60",
+    "method": "Template matching",
+    "threshold": 0.8,
+    "description": "【磐長故地地圖頁檢查】上方正中標題「磐長故地」，用來確認已進入 battle 之後的地圖頁（挑戰頁的標題在左上，不是這個）"
+  },
+  {
+    "itemName": "back_map",
+    "imageName": "as_back_map.png",
+    "roiFront": "26,20,40,40",
+    "roiBack": "5,5,100,70",
+    "method": "Template matching",
+    "threshold": 0.8,
+    "description": "【磐長故地地圖頁】左上角返回箭頭（深色圓形，和挑戰頁的黃色返回鈕不同）"
+  },
+  {
+    "itemName": "entry_pass",
+    "imageName": "as_entry_pass.png",
+    "roiFront": "74,152,94,30",
+    "roiBack": "40,135,200,60",
+    "method": "Template matching",
+    "threshold": 0.8,
+    "description": "【磐長故地地圖頁】左側清單「戰場攻佔」（主線，門票），點擊進入挑戰頁"
+  },
+  {
+    "itemName": "entry_ap",
+    "imageName": "as_entry_ap.png",
+    "roiFront": "74,245,94,30",
+    "roiBack": "40,230,200,60",
+    "method": "Template matching",
+    "threshold": 0.8,
+    "description": "【磐長故地地圖頁】左側清單「古蹟演武」（日常，壽司），點擊進入挑戰頁"
+  },
+  {
+    "itemName": "check_pass",
+    "imageName": "as_check_pass.png",
     "roiFront": "152,20,130,38",
     "roiBack": "130,5,190,70",
     "method": "Template matching",
     "threshold": 0.8,
-    "description": "【互地迴響頁檢查】左上標題「互地迴響」，用來確認已進入 battle 之後的頁面"
+    "description": "【戰場攻佔頁檢查】左上標題「磐長故地」，用來確認在門票挑戰頁"
   },
   {
-    "itemName": "battle_1",
-    "imageName": "as_battle_1.png",
-    "roiFront": "12,98,160,34",
-    "roiBack": "0,85,280,60",
-    "method": "Template matching",
-    "threshold": 0.7,
-    "description": "【互地迴響頁】左側紅色「戰鬥 虛無精銳」入口，點擊進入「虛無精銳」挑戰頁（下方紫色「合戰」不是這個）"
-  },
-  {
-    "itemName": "check_battle_1",
-    "imageName": "as_check_battle_1.png",
+    "itemName": "check_ap",
+    "imageName": "as_check_ap.png",
     "roiFront": "152,20,130,38",
     "roiBack": "130,5,190,70",
     "method": "Template matching",
     "threshold": 0.8,
-    "description": "【虛無精銳頁檢查】左上標題「虛無精銳」，用來確認已進入 battle_1 之後的挑戰頁"
+    "description": "【古蹟演武頁檢查】左上標題「古蹟演武」，用來確認在壽司挑戰頁"
   },
   {
     "itemName": "lock",
     "imageName": "as_lock.png",
-    "roiFront": "872,652,22,30",
-    "roiBack": "790,635,130,60",
+    "roiFront": "804,651,28,30",
+    "roiBack": "760,635,260,60",
     "method": "Template matching",
     "threshold": 0.8,
-    "description": "【虛無精銳頁】右下「陣容」按鈕為「已鎖定」的鎖頭圖示（與 unlock 互斥）"
+    "description": "【古蹟演武頁】右下「陣容」按鈕為「已鎖定」的圖示（與 unlock 互斥）"
   },
   {
     "itemName": "unlock",
     "imageName": "as_unlock.png",
-    "roiFront": "792,648,38,37",
-    "roiBack": "758,635,242,60",
+    "roiFront": "804,651,28,30",
+    "roiBack": "760,635,260,60",
     "method": "Template matching",
     "threshold": 0.8,
-    "description": "【虛無精銳頁】右下「陣容」按鈕為「未鎖定」的打開鎖頭圖示（與 lock 互斥）；有「五倍」按鈕時位置會往左移"
+    "description": "【古蹟演武頁】右下「陣容」按鈕為「未鎖定」的圖示（與 lock 互斥）"
+  },
+  {
+    "itemName": "pass_lock",
+    "imageName": "as_pass_lock.png",
+    "roiFront": "903,659,14,16",
+    "roiBack": "860,640,100,50",
+    "method": "Template matching",
+    "threshold": 0.8,
+    "description": "【戰場攻佔頁】「陣容」按鈕為「已鎖定」的圖示（與 pass_unlock 互斥）；此頁圖示比古蹟演武頁小，要分開截"
+  },
+  {
+    "itemName": "pass_unlock",
+    "imageName": "as_pass_unlock.png",
+    "roiFront": "903,659,14,16",
+    "roiBack": "860,640,100,50",
+    "method": "Template matching",
+    "threshold": 0.8,
+    "description": "【戰場攻佔頁】「陣容」按鈕為「未鎖定」的圖示（與 pass_lock 互斥）；此頁圖示比古蹟演武頁小，要分開截"
   },
   {
     "itemName": "fire",
     "imageName": "as_fire.png",
-    "roiFront": "1136,605,80,42",
+    "roiFront": "1130,603,90,40",
     "roiBack": "1105,580,150,110",
     "method": "Template matching",
     "threshold": 0.7,
-    "description": "【虛無精銳頁】右下大按鈕「挑戰」的文字，點擊開始戰鬥"
-  },
-  {
-    "itemName": "ap",
-    "imageName": "as_ap.png",
-    "roiFront": "1089,543,25,27",
-    "roiBack": "1075,532,103,44",
-    "method": "Template matching",
-    "threshold": 0.8,
-    "description": "【虛無精銳頁】費用列的壽司（體力）圖示，出現代表目前顯示壽司體力"
-  },
-  {
-    "itemName": "ap_activity",
-    "imageName": "as_ap_activity.png",
-    "roiFront": "1141,543,20,27",
-    "roiBack": "1108,536,84,44",
-    "method": "Template matching",
-    "threshold": 0.8,
-    "description": "【虛無精銳頁】費用列的深色票券（活動體力）圖示，出現代表目前顯示活動票券；與 ap 互斥"
-  },
-  {
-    "itemName": "switch",
-    "imageName": "as_switch.png",
-    "roiFront": "1232,549,28,24",
-    "roiBack": "1204,538,68,40",
-    "method": "Template matching",
-    "threshold": 0.8,
-    "description": "【虛無精銳頁】費用列右側的雙箭頭，點擊切換壽司 / 票券顯示"
+    "description": "【挑戰頁】右下大按鈕「挑戰」的文字，點擊開始戰鬥"
   },
   {
     "itemName": "blank_close",
@@ -155,11 +173,11 @@
   {
     "itemName": "skip_button",
     "imageName": "as_skip_button.png",
-    "roiFront": "1154,34,64,30",
-    "roiBack": "1154,34,64,30",
+    "roiFront": "1145,34,75,32",
+    "roiBack": "1130,20,125,60",
     "method": "Template matching",
     "threshold": 0.8,
-    "description": "右上跳过按钮"
+    "description": "【劇情動畫】右上「跳過」按鈕，跨日第一次進活動會播劇情"
   },
   {
     "itemName": "red_exit",
@@ -200,11 +218,20 @@
   {
     "itemName": "red_exit_2",
     "imageName": "as_red_exit_2.png",
-    "roiFront": "1097,177,46,45",
-    "roiBack": "1069,152,100,100",
+    "roiFront": "1152,170,34,34",
+    "roiBack": "1120,145,100,90",
+    "method": "Template matching",
+    "threshold": 0.7,
+    "description": "【每日補給面板】右上粉紅色 ✕，跨日第一次進活動會自動彈出每日補給，要點這個關閉"
+  },
+  {
+    "itemName": "skip_confirm",
+    "imageName": "as_skip_confirm.png",
+    "roiFront": "723,450,104,24",
+    "roiBack": "680,435,200,55",
     "method": "Template matching",
     "threshold": 0.8,
-    "description": "爬塔活动页面的红色退出"
+    "description": "【劇情跳過確認框】右側「確認跳過」按鈕文字，點擊確認跳過劇情"
   },
   {
     "itemName": "buff_down",
@@ -308,10 +335,46 @@
   {
     "itemName": "check_ap100",
     "imageName": "as_check_ap100.png",
-    "roiFront": "971,575,96,100",
-    "roiBack": "934,537,166,167",
+    "roiFront": "152,20,130,38",
+    "roiBack": "130,5,190,70",
     "method": "Template matching",
     "threshold": 0.8,
-    "description": "100体爬塔标识"
+    "description": "【剎那試煉頁檢查】左上標題「剎那試煉」，用來確認在 100 體挑戰頁"
+  },
+  {
+    "itemName": "entry_ap100",
+    "imageName": "as_entry_ap100.png",
+    "roiFront": "74,338,94,30",
+    "roiBack": "40,322,200,60",
+    "method": "Template matching",
+    "threshold": 0.8,
+    "description": "【磐長故地地圖頁】左側清單「剎那試煉」（日常，每場 100 壽司），點擊進入挑戰頁"
+  },
+  {
+    "itemName": "ap100_lock",
+    "imageName": "as_ap100_lock.png",
+    "roiFront": "755,656,14,16",
+    "roiBack": "720,640,100,50",
+    "method": "Template matching",
+    "threshold": 0.8,
+    "description": "【剎那試煉頁】「陣容」按鈕為「已鎖定」的圖示（與 ap100_unlock 互斥）"
+  },
+  {
+    "itemName": "ap100_unlock",
+    "imageName": "as_ap100_unlock.png",
+    "roiFront": "755,656,14,16",
+    "roiBack": "720,640,100,50",
+    "method": "Template matching",
+    "threshold": 0.8,
+    "description": "【剎那試煉頁】「陣容」按鈕為「未鎖定」的圖示（與 ap100_lock 互斥）"
+  },
+  {
+    "itemName": "ap100_fire",
+    "imageName": "as_ap100_fire.png",
+    "roiFront": "1139,602,81,36",
+    "roiBack": "1105,580,150,110",
+    "method": "Template matching",
+    "threshold": 0.7,
+    "description": "【剎那試煉頁】右下大按鈕「挑戰」的文字，此頁按鈕比其他挑戰頁小，要分開截"
   }
 ]

@@ -44,30 +44,34 @@ class ActivityShikigamiAssets:
 
 
 	# Image Rule Assets
-	# 【城鎮主畫面】右側「拾光永恆」活動入口圖示，點擊進入活動主頁 
-	I_SHI = RuleImage(roi_front=(1183,222,47,38), roi_back=(1164,134,83,393), threshold=0.7, method="Template matching", file="./tasks/ActivityShikigami/as/as_shi.png")
-	# 【活動主頁檢查】左上標題「拾光永恆」，用來確認目前在活動主頁 
+	# 【城鎮主畫面】右側第 4 個（金色圖示）「拾此一瞬」活動入口，點擊進入活動主頁 
+	I_SHI = RuleImage(roi_front=(1182,454,52,54), roi_back=(1164,134,83,393), threshold=0.7, method="Template matching", file="./tasks/ActivityShikigami/as/as_shi.png")
+	# 【活動主頁檢查】左上標題「拾此一瞬」，用來確認目前在活動主頁 
 	I_CHECK_SHI = RuleImage(roi_front=(152,20,130,38), roi_back=(130,5,190,70), threshold=0.8, method="Template matching", file="./tasks/ActivityShikigami/as/as_check_shi.png")
-	# 【活動主頁】左側「戰鬥 迴響 瓦地」入口，點擊進入「互地迴響」頁面 
-	I_BATTLE = RuleImage(roi_front=(321,176,77,98), roi_back=(269,107,342,315), threshold=0.7, method="Template matching", file="./tasks/ActivityShikigami/as/as_battle.png")
-	# 【互地迴響頁檢查】左上標題「互地迴響」，用來確認已進入 battle 之後的頁面 
-	I_CHECK_BATTLE = RuleImage(roi_front=(152,20,130,38), roi_back=(130,5,190,70), threshold=0.8, method="Template matching", file="./tasks/ActivityShikigami/as/as_check_battle.png")
-	# 【互地迴響頁】左側紅色「戰鬥 虛無精銳」入口，點擊進入「虛無精銳」挑戰頁（下方紫色「合戰」不是這個） 
-	I_BATTLE_1 = RuleImage(roi_front=(12,98,160,34), roi_back=(0,85,280,60), threshold=0.7, method="Template matching", file="./tasks/ActivityShikigami/as/as_battle_1.png")
-	# 【虛無精銳頁檢查】左上標題「虛無精銳」，用來確認已進入 battle_1 之後的挑戰頁 
-	I_CHECK_BATTLE_1 = RuleImage(roi_front=(152,20,130,38), roi_back=(130,5,190,70), threshold=0.8, method="Template matching", file="./tasks/ActivityShikigami/as/as_check_battle_1.png")
-	# 【虛無精銳頁】右下「陣容」按鈕為「已鎖定」的鎖頭圖示（與 unlock 互斥） 
-	I_LOCK = RuleImage(roi_front=(872,652,22,30), roi_back=(790,635,130,60), threshold=0.8, method="Template matching", file="./tasks/ActivityShikigami/as/as_lock.png")
-	# 【虛無精銳頁】右下「陣容」按鈕為「未鎖定」的打開鎖頭圖示（與 lock 互斥）；有「五倍」按鈕時位置會往左移 
-	I_UNLOCK = RuleImage(roi_front=(792,648,38,37), roi_back=(758,635,242,60), threshold=0.8, method="Template matching", file="./tasks/ActivityShikigami/as/as_unlock.png")
-	# 【虛無精銳頁】右下大按鈕「挑戰」的文字，點擊開始戰鬥 
-	I_FIRE = RuleImage(roi_front=(1136,605,80,42), roi_back=(1105,580,150,110), threshold=0.7, method="Template matching", file="./tasks/ActivityShikigami/as/as_fire.png")
-	# 【虛無精銳頁】費用列的壽司（體力）圖示，出現代表目前顯示壽司體力 
-	I_AP = RuleImage(roi_front=(1089,543,25,27), roi_back=(1075,532,103,44), threshold=0.8, method="Template matching", file="./tasks/ActivityShikigami/as/as_ap.png")
-	# 【虛無精銳頁】費用列的深色票券（活動體力）圖示，出現代表目前顯示活動票券；與 ap 互斥 
-	I_AP_ACTIVITY = RuleImage(roi_front=(1141,543,20,27), roi_back=(1108,536,84,44), threshold=0.8, method="Template matching", file="./tasks/ActivityShikigami/as/as_ap_activity.png")
-	# 【虛無精銳頁】費用列右側的雙箭頭，點擊切換壽司 / 票券顯示 
-	I_SWITCH = RuleImage(roi_front=(1232,549,28,24), roi_back=(1204,538,68,40), threshold=0.8, method="Template matching", file="./tasks/ActivityShikigami/as/as_switch.png")
+	# 【活動主頁】右下「磐長故地 戰場」入口，點擊進入磐長故地地圖頁 
+	I_BATTLE = RuleImage(roi_front=(818,460,96,54), roi_back=(760,430,200,110), threshold=0.7, method="Template matching", file="./tasks/ActivityShikigami/as/as_battle.png")
+	# 【磐長故地地圖頁檢查】上方正中標題「磐長故地」，用來確認已進入 battle 之後的地圖頁（挑戰頁的標題在左上，不是這個） 
+	I_CHECK_BATTLE = RuleImage(roi_front=(592,8,135,36), roi_back=(560,0,200,60), threshold=0.8, method="Template matching", file="./tasks/ActivityShikigami/as/as_check_battle.png")
+	# 【磐長故地地圖頁】左上角返回箭頭（深色圓形，和挑戰頁的黃色返回鈕不同） 
+	I_BACK_MAP = RuleImage(roi_front=(26,20,40,40), roi_back=(5,5,100,70), threshold=0.8, method="Template matching", file="./tasks/ActivityShikigami/as/as_back_map.png")
+	# 【磐長故地地圖頁】左側清單「戰場攻佔」（主線，門票），點擊進入挑戰頁 
+	I_ENTRY_PASS = RuleImage(roi_front=(74,152,94,30), roi_back=(40,135,200,60), threshold=0.8, method="Template matching", file="./tasks/ActivityShikigami/as/as_entry_pass.png")
+	# 【磐長故地地圖頁】左側清單「古蹟演武」（日常，壽司），點擊進入挑戰頁 
+	I_ENTRY_AP = RuleImage(roi_front=(74,245,94,30), roi_back=(40,230,200,60), threshold=0.8, method="Template matching", file="./tasks/ActivityShikigami/as/as_entry_ap.png")
+	# 【戰場攻佔頁檢查】左上標題「磐長故地」，用來確認在門票挑戰頁 
+	I_CHECK_PASS = RuleImage(roi_front=(152,20,130,38), roi_back=(130,5,190,70), threshold=0.8, method="Template matching", file="./tasks/ActivityShikigami/as/as_check_pass.png")
+	# 【古蹟演武頁檢查】左上標題「古蹟演武」，用來確認在壽司挑戰頁 
+	I_CHECK_AP = RuleImage(roi_front=(152,20,130,38), roi_back=(130,5,190,70), threshold=0.8, method="Template matching", file="./tasks/ActivityShikigami/as/as_check_ap.png")
+	# 【古蹟演武頁】右下「陣容」按鈕為「已鎖定」的圖示（與 unlock 互斥） 
+	I_LOCK = RuleImage(roi_front=(804,651,28,30), roi_back=(760,635,260,60), threshold=0.8, method="Template matching", file="./tasks/ActivityShikigami/as/as_lock.png")
+	# 【古蹟演武頁】右下「陣容」按鈕為「未鎖定」的圖示（與 lock 互斥） 
+	I_UNLOCK = RuleImage(roi_front=(804,651,28,30), roi_back=(760,635,260,60), threshold=0.8, method="Template matching", file="./tasks/ActivityShikigami/as/as_unlock.png")
+	# 【戰場攻佔頁】「陣容」按鈕為「已鎖定」的圖示（與 pass_unlock 互斥）；此頁圖示比古蹟演武頁小，要分開截 
+	I_PASS_LOCK = RuleImage(roi_front=(903,659,14,16), roi_back=(860,640,100,50), threshold=0.8, method="Template matching", file="./tasks/ActivityShikigami/as/as_pass_lock.png")
+	# 【戰場攻佔頁】「陣容」按鈕為「未鎖定」的圖示（與 pass_lock 互斥）；此頁圖示比古蹟演武頁小，要分開截 
+	I_PASS_UNLOCK = RuleImage(roi_front=(903,659,14,16), roi_back=(860,640,100,50), threshold=0.8, method="Template matching", file="./tasks/ActivityShikigami/as/as_pass_unlock.png")
+	# 【挑戰頁】右下大按鈕「挑戰」的文字，點擊開始戰鬥 
+	I_FIRE = RuleImage(roi_front=(1130,603,90,40), roi_back=(1105,580,150,110), threshold=0.7, method="Template matching", file="./tasks/ActivityShikigami/as/as_fire.png")
 	# 【合戰結束結算畫面】下方「點擊空白處關閉」文字，看到就點空白處關閉，擋在 battle 之後 
 	I_BLANK_CLOSE = RuleImage(roi_front=(560,675,160,26), roi_back=(500,655,280,60), threshold=0.8, method="Template matching", file="./tasks/ActivityShikigami/as/as_blank_close.png")
 	# 左上角返回 
@@ -78,8 +82,8 @@ class ActivityShikigamiAssets:
 	I_BUY_JADE = RuleImage(roi_front=(1004,192,38,42), roi_back=(836,619,38,42), threshold=0.8, method="Template matching", file="./tasks/ActivityShikigami/as/as_buy_jade.png")
 	# 增加到最大 
 	I_ADD_MAX = RuleImage(roi_front=(17,24,33,37), roi_back=(974,524,57,54), threshold=0.8, method="Template matching", file="./tasks/ActivityShikigami/as/as_add_max.png")
-	# 右上跳过按钮 
-	I_SKIP_BUTTON = RuleImage(roi_front=(1154,34,64,30), roi_back=(1154,34,64,30), threshold=0.8, method="Template matching", file="./tasks/ActivityShikigami/as/as_skip_button.png")
+	# 【劇情動畫】右上「跳過」按鈕，跨日第一次進活動會播劇情 
+	I_SKIP_BUTTON = RuleImage(roi_front=(1145,34,75,32), roi_back=(1130,20,125,60), threshold=0.8, method="Template matching", file="./tasks/ActivityShikigami/as/as_skip_button.png")
 	# 红色退出 
 	I_RED_EXIT = RuleImage(roi_front=(1108,88,39,38), roi_back=(1071,52,110,135), threshold=0.8, method="Template matching", file="./tasks/ActivityShikigami/as/as_red_exit.png")
 	# description 
@@ -88,8 +92,10 @@ class ActivityShikigamiAssets:
 	I_BOSS = RuleImage(roi_front=(1054,265,33,132), roi_back=(966,131,211,355), threshold=0.8, method="Template matching", file="./tasks/ActivityShikigami/as/as_boss.png")
 	# 爬塔boss战页面检查图像 
 	I_CHECK_BOSS = RuleImage(roi_front=(87,18,126,37), roi_back=(63,0,172,81), threshold=0.8, method="Template matching", file="./tasks/ActivityShikigami/as/as_check_boss.png")
-	# 爬塔活动页面的红色退出 
-	I_RED_EXIT_2 = RuleImage(roi_front=(1097,177,46,45), roi_back=(1069,152,100,100), threshold=0.8, method="Template matching", file="./tasks/ActivityShikigami/as/as_red_exit_2.png")
+	# 【每日補給面板】右上粉紅色 ✕，跨日第一次進活動會自動彈出每日補給，要點這個關閉 
+	I_RED_EXIT_2 = RuleImage(roi_front=(1152,170,34,34), roi_back=(1120,145,100,90), threshold=0.7, method="Template matching", file="./tasks/ActivityShikigami/as/as_red_exit_2.png")
+	# 【劇情跳過確認框】右側「確認跳過」按鈕文字，點擊確認跳過劇情 
+	I_SKIP_CONFIRM = RuleImage(roi_front=(723,450,104,24), roi_back=(680,435,200,55), threshold=0.8, method="Template matching", file="./tasks/ActivityShikigami/as/as_skip_confirm.png")
 	# 卸载buff 
 	I_BUFF_DOWN = RuleImage(roi_front=(428,625,100,37), roi_back=(177,600,1040,98), threshold=0.8, method="Template matching", file="./tasks/ActivityShikigami/as/as_buff_down.png")
 	# 切换buff按钮 
@@ -112,13 +118,21 @@ class ActivityShikigamiAssets:
 	I_ACT_MAP_SWITCH = RuleImage(roi_front=(1196,303,59,48), roi_back=(1174,263,104,118), threshold=0.8, method="Template matching", file="./tasks/ActivityShikigami/as/as_act_map_switch.png")
 	# 门票活动定位 
 	I_PASS_ACT_LOCAT = RuleImage(roi_front=(1214,395,29,31), roi_back=(1179,373,100,86), threshold=0.8, method="Template matching", file="./tasks/ActivityShikigami/as/as_pass_act_locat.png")
-	# 100体爬塔标识 
-	I_CHECK_AP100 = RuleImage(roi_front=(971,575,96,100), roi_back=(934,537,166,167), threshold=0.8, method="Template matching", file="./tasks/ActivityShikigami/as/as_check_ap100.png")
+	# 【剎那試煉頁檢查】左上標題「剎那試煉」，用來確認在 100 體挑戰頁 
+	I_CHECK_AP100 = RuleImage(roi_front=(152,20,130,38), roi_back=(130,5,190,70), threshold=0.8, method="Template matching", file="./tasks/ActivityShikigami/as/as_check_ap100.png")
+	# 【磐長故地地圖頁】左側清單「剎那試煉」（日常，每場 100 壽司），點擊進入挑戰頁 
+	I_ENTRY_AP100 = RuleImage(roi_front=(74,338,94,30), roi_back=(40,322,200,60), threshold=0.8, method="Template matching", file="./tasks/ActivityShikigami/as/as_entry_ap100.png")
+	# 【剎那試煉頁】「陣容」按鈕為「已鎖定」的圖示（與 ap100_unlock 互斥） 
+	I_AP100_LOCK = RuleImage(roi_front=(755,656,14,16), roi_back=(720,640,100,50), threshold=0.8, method="Template matching", file="./tasks/ActivityShikigami/as/as_ap100_lock.png")
+	# 【剎那試煉頁】「陣容」按鈕為「未鎖定」的圖示（與 ap100_lock 互斥） 
+	I_AP100_UNLOCK = RuleImage(roi_front=(755,656,14,16), roi_back=(720,640,100,50), threshold=0.8, method="Template matching", file="./tasks/ActivityShikigami/as/as_ap100_unlock.png")
+	# 【剎那試煉頁】右下大按鈕「挑戰」的文字，此頁按鈕比其他挑戰頁小，要分開截 
+	I_AP100_FIRE = RuleImage(roi_front=(1139,602,81,36), roi_back=(1105,580,150,110), threshold=0.7, method="Template matching", file="./tasks/ActivityShikigami/as/as_ap100_fire.png")
 
 
 	# Ocr Rule Assets
 	# 体力的数量检测 
-	O_REMAIN_AP = RuleOcr(roi=(1170,16,70,30), area=(1170,16,70,30), mode="DigitCounter", method="Default", keyword="", name="remain_ap")
+	O_REMAIN_AP = RuleOcr(roi=(1130,16,75,30), area=(1130,16,75,30), mode="DigitCounter", method="Default", keyword="", name="remain_ap")
 	# 活动体力的剩余检测 
 	O_REMAIN_AP_ACTIVITY = RuleOcr(roi=(534,18,70,28), area=(534,18,70,28), mode="DigitCounter", method="Default", keyword="", name="remain_ap_activity")
 	# 还有多少次购买体力的机会 
