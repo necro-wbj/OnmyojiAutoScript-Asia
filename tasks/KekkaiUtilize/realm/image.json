@@ -4,8 +4,8 @@
     "imageName": "realm_shi_grown.png",
     "roiFront": "596.3333333333333,291.3333333333333,35,38",
     "roiBack": "526.6666666666666,251.33333333333331,181,198",
-    "method": "Template matching",
-    "threshold": 0.6,
+    "method": "Multi-scale template matching",
+    "threshold": 0.7,
     "description": "育成"
   },
   {
@@ -13,8 +13,8 @@
     "imageName": "realm_shi_card.png",
     "roiFront": "885.3333333333333,291.66666666666663,43,56",
     "roiBack": "801.3333333333333,241.33333333333331,215,175",
-    "method": "Template matching",
-    "threshold": 0.6,
+    "method": "Multi-scale template matching",
+    "threshold": 0.7,
     "description": "结界卡"
   },
   {
