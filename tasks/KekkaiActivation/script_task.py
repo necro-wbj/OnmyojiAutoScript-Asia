@@ -9,6 +9,7 @@ from datetime import datetime, timedelta
 from module.base.timer import Timer
 from module.atom.image_grid import ImageGrid
 from module.atom.image import RuleImage
+from module.atom.click import RuleClick
 from module.logger import logger
 from module.exception import TaskEnd, GameStuckError
 
@@ -21,7 +22,14 @@ from tasks.Utils.config_enum import ShikigamiClass
 from tasks.GameUi.page import page_main, page_guild
 
 
+class HarvestDue(Exception):
+    """卡片時間已到（剩餘 0）但還沒收"""
+
+
 class ScriptTask(KU, KekkaiActivationAssets):
+    # 所有卡種的收卡圖示都出現在同一個位置（各 I_A_HARVEST_* 圖片的 roi 都在這附近）
+    C_HARVEST_ANY = RuleClick(roi_front=(893, 157, 50, 44), roi_back=(893, 157, 50, 44), name='harvest_any')
+    _harvest_retried = False
 
     def run(self):
         con = self.config.kekkai_activation.activation_config
@@ -33,7 +41,15 @@ class ScriptTask(KU, KekkaiActivationAssets):
             self.check_max_lv(con)
         self.harvest_card()
 
-        self.run_activation(con)
+        try:
+            self.run_activation(con)
+        except HarvestDue:
+            # 時間到了還沒收的卡：不分卡種，直接點收卡位置後重新挂卡
+            self._harvest_retried = True
+            logger.warning('卡片時間已到但還沒收，直接點收卡位置（不分卡種）')
+            self._back_to_realm_view()
+            self.ui_get_reward(self.C_HARVEST_ANY)
+            self.run_activation(con)
         while 1:
             # 关闭到结界界面
             self.screenshot()
@@ -201,6 +217,8 @@ class ScriptTask(KU, KekkaiActivationAssets):
         if delta == timedelta(0):
             logger.error('The remaining time detected for this card is 0')
             logger.error('This may be due to the fact that the card has not yet been collected')
+            if not self._harvest_retried:
+                raise HarvestDue
             raise GameStuckError
         return delta
 
@@ -219,6 +237,9 @@ class ScriptTask(KU, KekkaiActivationAssets):
                     continue
 
         if rule == "auto":
+            # 勾玉（太鼓）、斗魚優先；兩種都沒有才交給遊戲自動選卡
+            if self._select_priority_card():
+                return
             logger.info('Auto select card')
             run_auto()
             return
@@ -293,6 +314,112 @@ class ScriptTask(KU, KekkaiActivationAssets):
             self.swipe(self.S_CARDS_SWIPE, interval=0.9)
             swipe_count += 1
             time.sleep(2)
+
+    # ======================================================================
+    # 自訂：挂卡時勾玉（太鼓）、斗魚優先
+    # 兩種各找最高星，星級高者勝；同星級選勾玉。兩種都沒有就回傳 False（交給遊戲自動選卡）
+    # ======================================================================
+    PRIORITY_SWIPES = 5  # 每種卡最多往下翻幾次
+
+    @cached_property
+    def priority_classes(self) -> list:
+        return [
+            (CardClass.TAIKO, self.I_A_CARD_KAIKO,
+             [CardClass.TAIKO6, CardClass.TAIKO5, CardClass.TAIKO4, CardClass.TAIKO3]),
+            (CardClass.FISH, self.I_A_CARD_FISH,
+             [CardClass.FISH6, CardClass.FISH5, CardClass.FISH4, CardClass.FISH3]),
+        ]
+
+    def _select_priority_card(self) -> bool:
+        best = None  # (星級, 卡種, 篩選圖, 卡)
+        for card_class, filter_image, cards in self.priority_classes:
+            self._switch_card_filter(card_class, filter_image)
+            found = self._find_best_star(cards)
+            if found is None:
+                logger.info(f'{card_class}：清單裡沒有卡')
+                continue
+            star, card = found
+            logger.info(f'{card_class}：最高 {star} 星（{card}）')
+            if best is None or star > best[0]:
+                best = (star, card_class, filter_image, card)
+        if best is None:
+            logger.info('沒有勾玉/斗魚卡，交給遊戲自動選卡')
+            return False
+
+        star, card_class, filter_image, card = best
+        logger.info(f'⚖️ 挂卡選擇：{card}')
+        self._switch_card_filter(card_class, filter_image)
+        return self._click_card_in_list(card)
+
+    def _switch_card_filter(self, card_class, target_class):
+        """切換挂卡清單的卡種篩選（與 screening_card 的作法相同）"""
+        while 1:
+            self.screenshot()
+            if self.appear(target_class):
+                time.sleep(0.3)
+                self.screenshot()
+                if self.appear(target_class):
+                    break
+            if self.click(self.C_A_SELECT_CARD_LIST, interval=2.5):
+                continue
+        while 1:
+            self.screenshot()
+            if not self.appear(target_class):
+                break
+            if self.appear_then_click(target_class, interval=1):
+                continue
+        logger.info('Selected card class: {}'.format(card_class))
+        time.sleep(1)
+
+    def _find_best_star(self, cards: list):
+        """在目前篩選的清單裡找最高星的卡（cards 由高星到低星），回傳 (星級, 卡) 或 None"""
+        best = None
+        for swipe_count in range(self.PRIORITY_SWIPES + 1):
+            self.screenshot()
+            for card in cards:
+                if self.appear(self.dict_card_image[card]):
+                    star = int(card.split('_')[-1])
+                    if best is None or star > best[0]:
+                        best = (star, card)
+                    break
+            if best is not None and best[0] == 6:
+                break
+            if self.appear(self.I_AA_SWIPE_BLOCK):
+                break
+            self.swipe(self.S_CARDS_SWIPE, interval=0.9)
+            time.sleep(2)
+        return best
+
+    def _click_card_in_list(self, card) -> bool:
+        """往下翻找到指定的卡並掛上"""
+        image = self.dict_card_image[card]
+        for swipe_count in range(self.PRIORITY_SWIPES + 1):
+            self.screenshot()
+            if self.appear(image):
+                while 1:
+                    self.screenshot()
+                    if not self.appear(self.I_A_EMPTY):
+                        logger.info(f'✅ 确认挂卡: {card}')
+                        return True
+                    if self.appear_then_click(image, interval=1):
+                        continue
+            if self.appear(self.I_AA_SWIPE_BLOCK):
+                break
+            self.swipe(self.S_CARDS_SWIPE, interval=0.9)
+            time.sleep(2)
+        logger.warning(f'找不到剛才看到的 {card}，交給遊戲自動選卡')
+        return False
+
+    def _back_to_realm_view(self):
+        while 1:
+            # 关闭到结界界面
+            self.screenshot()
+            if self.appear(self.I_REALM_SHIN):
+                break
+            if self.appear(self.I_SHI_GROWN):
+                break
+            if self.appear_then_click(self.I_UI_BACK_RED, interval=1):
+                continue
 
     def _image_convert_card(self, target: RuleImage) -> CardClass:
         """

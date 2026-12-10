@@ -8,6 +8,7 @@ from datetime import timedelta, datetime
 
 from module.base.timer import Timer
 from module.atom.image_grid import ImageGrid
+from module.atom.ocr import RuleOcr
 from module.logger import logger
 from module.exception import TaskEnd
 
@@ -20,6 +21,8 @@ from tasks.Component.ReplaceShikigami.replace_shikigami import ReplaceShikigami
 from tasks.GameUi.page import page_main, page_guild
 from module.base.utils import point2str
 import random
+
+import numpy as np
 
 """ 结界蹭卡 """
 
@@ -507,175 +510,166 @@ class ScriptTask(GameUi, ReplaceShikigami, KekkaiUtilizeAssets):
         self.set_shikigami(shikigami_order, stop_image)
         return True
 
+    # ======================================================================
+    # 自訂蹭卡流程：不依賴卡種圖片，逐列點開名單用 OCR 判斷卡種與數值
+    #   1) 勾玉（太鼓）與體力（斗魚）優先，用「數值 / 該卡種滿值」比較誰較好
+    #   2) 名單裡沒有勾玉/斗魚時，不挑卡種，隨便蹭一張（不再整輪失敗）
+    #   3) 滿值的勾玉/斗魚卡（太鼓 76、斗魚 151）看到就直接蹭
+    # 流程與原版相同分兩輪：第一輪掃描記錄最佳卡 → 重新進入名單 → 第二輪選中它
+    # ======================================================================
+    PRIORITY_FULL = {'太鼓': 76, '斗鱼': 151}   # 各卡種滿值（6 星）
+    ROW_YS = (228, 336, 442, 548)               # 好友名單每屏 4 列的中心 y（1280x720）
+    ROW_X, ROW_W, ROW_H = 545, 58, 50           # 卡片圖示欄的點擊範圍
+    LIST_BOX = (300, 160, 620, 600)             # 判斷名單是否已滑到底的比對區域 (x0, y0, x1, y1)
+    MAX_SCREENS = 10                            # 一輪最多看幾屏
+    # 卡片面板上「未放置」字樣的位置；名單是有卡的排前面，看到未放置代表後面都沒卡了
+    O_CARD_STATE = RuleOcr(roi=(790, 350, 185, 42), area=(790, 350, 185, 42), mode="Single",
+                           method="Default", keyword="", name="card_state")
+    pick_target = None                          # 第二輪要選的卡 (卡種, 最低數值)；卡種 'any' 表示任何卡
+
     def _select_optimal_resource_card(self):
-        """整合后的智能选卡主逻辑（无嵌套函数版）"""
-        # 类常量声明（需在类中定义）
-        RESOURCE_PRESETS = {
-            '斗鱼': [151, 143, 134, 126, 101, 84],
-            '太鼓': [76,  76,  67,  67,  59,  50]
-        }
-        MAX_INDEX = 99
-
-        def get_resource_index(resource_name, current_value, preset_values):
-            """获取资源匹配的档位索引"""
-            for idx, val in enumerate(preset_values):
-                if current_value >= val:
-                    logger.info(f'📊 {resource_name}区间匹配: {current_value} ≥ {val} (档位{idx})')
-                    return idx
-            logger.warning(f'⚠️ {resource_name}值[{current_value}]低于所有预设')
-            return MAX_INDEX
-
-        while True:
-            self.screenshot()
-
-            # 第一阶段：初始记录获取
-            if self.ap_max_num == 0 and self.jade_max_num == 0:
-                logger.hr('第一阶段：初始记录获取', 2)
-                if self._current_select_best():
-                    logger.info(f'✅ 完美结界卡确认成功，重置状态')
-                    self.ap_max_num, self.jade_max_num = 0, 0
-                    return True
-                logger.info(f'📝 记录最佳值 | 斗鱼:{self.ap_max_num} 太鼓:{self.jade_max_num}')
-                return False
-
-            logger.hr('第二阶段：资源优先级判断', 2)
-            # 获取双资源档位
-            ap_index = get_resource_index('斗鱼', self.ap_max_num, RESOURCE_PRESETS['斗鱼'])
-            jade_index = get_resource_index('太鼓', self.jade_max_num, RESOURCE_PRESETS['太鼓'])
-
-            # 双资源超限处理
-            if ap_index == MAX_INDEX and jade_index == MAX_INDEX:
-                logger.warning('🔄 斗鱼和太鼓均低于预设，重置初始记录')
-                self.ap_max_num, self.jade_max_num = 0, 0
-                return False
-
-            # 决策优先级
-            res_type, target = ('斗鱼', self.ap_max_num) if ap_index <= jade_index else ('太鼓', self.jade_max_num)
-            logger.info(f'⚖️ 选择{res_type}卡 | 目标: {target}')
-
-            # 第三阶段：执行选卡操作
-            logger.hr('第三阶段：执行选卡操作', 2)
-            if self._current_select_best(res_type, target, selected_card=True):
-                logger.info(f'✅ {res_type}卡确认成功，重置状态')
-                self.ap_max_num, self.jade_max_num = 0, 0
+        """回傳 True 表示已選中卡片（接著會按「進入結界」）；False 表示需要重新進入名單再選"""
+        target, self.pick_target = self.pick_target, None
+        if target is None:
+            logger.hr('蹭卡第一輪：掃描名單', 2)
+            result = self._scan_cards(confirm=None)
+            if result is True:
                 return True
-            else:
-                logger.warning(f'❌ {res_type}卡确认失败，重置状态')
-                self.ap_max_num, self.jade_max_num = 0, 0
+            if result is None:
+                logger.warning('名單中沒有任何可蹭的卡')
                 return False
+            self.pick_target = result
+            logger.info(f'📝 最佳卡：{result[0]} {result[1]}，重新進入名單選卡')
+            return False
 
-    def _current_select_best(self, best_card_type=None, best_card_num=0, selected_card=False):
-        """结界卡选择核心逻辑（集成版）
-        功能：滑动屏幕寻找最优资源卡，支持两种模式：
-        - 探索模式：记录当前遇到的最佳结界卡数值
-        - 确认模式：根据给定条件选择指定类型结界卡
+        logger.hr(f'蹭卡第二輪：選擇 {target[0]} ≥ {target[1]}', 2)
+        if self._scan_cards(confirm=target) is True:
+            return True
+        logger.warning('第二輪沒找到目標卡（可能被別人蹭走了），下次重新掃描')
+        return False
 
-        :param best_card_type: 目标卡类型('太鼓'/'斗鱼')
-        :param best_card_num:  要求的最低数值
-        :param selected_card:  是否处于确认选择模式
-        :return: 找到符合条件返回True，否则None
+    def _classify_card(self) -> tuple:
+        """讀取目前選中卡片的收益文字，回傳 (卡種, 數值, 原文)；卡種為 太鼓 / 斗鱼 / other / empty"""
+        self.screenshot()
+        raw = str(self.O_CARD_NUM.ocr(self.device.image) or '').strip()
+        if not raw:
+            return 'empty', 0, raw
+        if any(c in raw for c in ('勾', '玉')):
+            card_type = '太鼓'
+        elif any(c in raw for c in ('体', '體', 'カ', '力')):
+            card_type = '斗鱼'
+        else:
+            card_type = 'other'
+        match = re.search(r'\d+', re.sub(r'[^\d+]', '', raw))
+        value = int(match.group()) if match else 0
+        return card_type, value, raw
+
+    # 數值 / 滿值 → 星級（太鼓實測 50/59/67/76 = 3/4/5/6 星）
+    STAR_RATIOS = ((0.99, 6), (0.85, 5), (0.75, 4), (0.64, 3), (0.50, 2))
+
+    def _card_star(self, card_type: str, value: int) -> int:
+        ratio = value / self.PRIORITY_FULL[card_type]
+        for limit, star in self.STAR_RATIOS:
+            if ratio >= limit:
+                return star
+        return 1
+
+    def _card_score(self, card_type: str, value: int):
         """
-        # ============== 配置常量 ==============#
-        RESOURCE_CONFIG = {
-            '斗鱼': {'max': 151, 'record_attr': 'ap_max_num'},
-            '太鼓': {'max': 76, 'record_attr': 'jade_max_num'}
-        }
-        MAX_SWIPES = 20  # 最大滑动次数
-        CONSEC_MISS = 3  # 允许连续无卡次数
-        TIMEOUT = 120  # 操作超时(秒)
-
-        # ============== 初始化阶段 ==============#
-        logger.info(f'启动{"探索模式" if not selected_card else f"确认模式 | 目标: {best_card_type} @ {best_card_num}"}')
-        timer = Timer(TIMEOUT).start()
-        miss_count = 0  # 连续无卡计数器
-
-        # ============== 主滑动循环 ==============#
-        for swipe_count in range(MAX_SWIPES + 1):
-            # 超时检测
-            if timer.reached():
-                logger.warning('⏰ 操作超时，终止流程')
-                return None
-
-            # ------ 步骤1: 截图识别结界卡 ------#
-            self.screenshot()
-            cards = self.order_targets.find_everyone(self.device.image)
-
-            # 处理无卡情况
-            if not cards:
-                miss_count += 1
-                logger.info(f'第{swipe_count}次滑动 | 未检测到结界卡' if swipe_count > 0 else '初始界面 | 未检测到结界卡')
-                # 连续无卡超过阈值则终止
-                if miss_count > CONSEC_MISS:
-                    logger.warning(f'⚠️ 连续{miss_count}次 | 未检测到结界卡, 终止流程')
-                    return None
-                # 执行滑动操作
-                self.perform_swipe_action()
-                continue
-
-            miss_count = 0  # 重置无卡计数器
-
-            # ------ 步骤2: 处理识别到的结界卡 ------
-            cards_list = [target for target, _, _ in cards]
-            logger.info((f'第{swipe_count}次滑动' if swipe_count > 0 else '初始界面') + f' | 检测到结界卡：{cards_list}')
-
-            # 遍历所有结界卡（已按位置排序）
-            for _, _, area in cards:
-                # 设置点击区域并获取结界卡详情
-                self.C_SELECT_CARD.roi_front = area
-                self.click(self.C_SELECT_CARD)
-                time.sleep(2)  # 等待结界卡详情加载
-
-                # 解析结界卡类型和数值
-                card_type, card_value = self.check_card_num()
-
-                # 跳过无效结界卡（类型未知或数值异常）
-                if card_type == 'unknown' or card_value <= 0 or card_type not in RESOURCE_CONFIG:
-                    logger.info(f'⏭️ 跳过无效卡: {card_type}@{card_value}')
-                    continue
-
-                # ====== 模式分支处理 ======#
-                current_max = RESOURCE_CONFIG[card_type]['max']
-                record_attr = RESOURCE_CONFIG[card_type]['record_attr']
-                current_record = getattr(self, record_attr, 0)
-                logger.info(f'🔍 识别卡片: {card_type} | 当前值: {card_value}, 最优值: {current_record}')
-
-                # 更新最佳记录
-                if card_value > current_record:
-                    logger.info(f'📈 更新记录: {card_type} | {current_record} → {card_value}')
-                    setattr(self, record_attr, card_value)
-
-                if selected_card:  # 确认选择模式
-                    # 检查是否符合选择条件
-                    if (card_type == best_card_type) and (card_value >= best_card_num):
-                        logger.info(f'🎉 确认蹭卡: {card_type} | 当前值: {card_value} ≥ 目标值: {best_card_num}')
-                        self.save_image(push_flag=False, wait_time=0, content=f'🎉 确认蹭卡（{card_type}: {card_value}）')
-                        return True
-                else:  # 探索记录模式
-                    # 发现完美卡直接返回
-                    if card_value >= current_max:
-                        message = f'🎉 完美蹭卡 | {card_type}: {card_value}'
-                        logger.info(message)
-                        self.save_image(push_flag=False, wait_time=0, content=message)
-                        return True
-
-            # ------ 步骤3: 滑动到下一屏 ------#
-            self.perform_swipe_action()
-
-        # ============== 终止处理 ==============#
-        logger.warning(f'⚠️ 已达到最大滑动次数{MAX_SWIPES}, 终止流程')
+        優先度：6星太鼓 > 6星斗魚 > 5星太鼓 > 5星斗魚 > …（同星級太鼓優先，再比數值）
+        回傳 (星級, 太鼓=1/斗魚=0, 數值)；其他卡 (0, 0, 0)，只在沒有勾玉/斗魚時才會被選
+        """
+        if card_type in self.PRIORITY_FULL and value > 0:
+            return self._card_star(card_type, value), 1 if card_type == '太鼓' else 0, value
+        if card_type in ('other', '太鼓', '斗鱼'):
+            return 0, 0, 0
         return None
 
+    def _scan_cards(self, confirm=None):
+        """
+        逐屏、逐列點開名單上的卡。
+        confirm=None：掃描模式，看到滿值勾玉/斗魚直接回傳 True，否則回傳最佳 (卡種, 數值) 或 None
+        confirm=(卡種, 數值)：確認模式，點到符合的卡就回傳 True（卡已選中），找不到回傳 None
+        """
+        best = None  # (score, card_type, value)
+        for screen in range(self.MAX_SCREENS):
+            for row, y in enumerate(self.ROW_YS):
+                self.C_SELECT_CARD.roi_front = (self.ROW_X, y - self.ROW_H // 2, self.ROW_W, self.ROW_H)
+                self.C_SELECT_CARD.roi_back = self.C_SELECT_CARD.roi_front
+                self.click(self.C_SELECT_CARD)
+                time.sleep(1.5)  # 等卡片詳情載入
+                card_type, value, raw = self._classify_card()
+                if card_type == 'empty':
+                    if self._is_unplaced():
+                        logger.info(f'第{screen}屏 第{row + 1}列 | 未放置，後面的好友都沒放卡，停止往下找')
+                        return self._scan_result(best, confirm)
+                    continue
+                logger.info(f'第{screen}屏 第{row + 1}列 | {card_type} {value} ({raw})')
+
+                if confirm is not None:
+                    want_type, want_value = confirm
+                    if want_type == 'any' or (card_type == want_type and value >= want_value):
+                        self.save_image(push_flag=False, wait_time=0, content=f'🎉 確認蹭卡（{card_type}: {value}）')
+                        return True
+                    continue
+
+                score = self._card_score(card_type, value)
+                if score is None:
+                    continue
+                if score[0] == 6 and card_type == '太鼓':
+                    message = f'🎉 6星太鼓直接蹭 | {card_type}: {value}'
+                    logger.info(message)
+                    self.save_image(push_flag=False, wait_time=0, content=message)
+                    return True
+                if best is None or score > best[0]:
+                    best = (score, card_type, value)
+
+            if not self._swipe_next_screen():
+                break
+
+        return self._scan_result(best, confirm)
+
+    def _is_unplaced(self) -> bool:
+        state = str(self.O_CARD_STATE.ocr(self.device.image) or '')
+        return '未放' in state or '放置' in state
+
+    def _scan_result(self, best, confirm):
+        if confirm is not None:
+            return None
+        if best is None:
+            return None
+        logger.info(f'最佳卡：{best[0][0]}星 {best[1]} {best[2]}')
+        if best[1] not in self.PRIORITY_FULL or best[0][0] <= 0:
+            logger.info('名單裡沒有勾玉/斗魚卡，改為任何卡都蹭')
+            return 'any', 0
+        return best[1], best[2]
+
+    def _swipe_next_screen(self) -> bool:
+        """往下滑一屏；畫面沒變（已到底）回傳 False"""
+        x0, y0, x1, y1 = self.LIST_BOX
+        self.screenshot()
+        before = self.device.image[y0:y1, x0:x1].astype(np.int16)
+        self.perform_swipe_action()
+        self.screenshot()
+        after = self.device.image[y0:y1, x0:x1].astype(np.int16)
+        if np.abs(before - after).mean() < 3:
+            logger.info('名單已到底')
+            return False
+        return True
+
     def perform_swipe_action(self):
-        """统一滑动操作"""
-        duration = 2
+        """往下滑一屏。用設定的控制方式（例如 MaaTouch）慢速拖曳，失敗才退回 ADB"""
         safe_pos_x = random.randint(340, 600)
         safe_pos_y = random.randint(500, 565)
         p1 = (safe_pos_x, safe_pos_y)
         p2 = (safe_pos_x, safe_pos_y - 416)
-        logger.info('Swipe %s -> %s, %sS ' % (point2str(*p1), point2str(*p2), duration))
-        self.device.swipe_adb(p1, p2, duration=duration)
-
-        # self.swipe(self.S_U_UP, duration=1, wait_up_time=1)
+        logger.info('Swipe %s -> %s' % (point2str(*p1), point2str(*p2)))
+        try:
+            # 慢速拖曳避免慣性滑過頭；控制名稱不重複，避免被判定為重複點擊
+            self.device.swipe(p1, p2, duration=(1.0, 1.2), control_name=f'KU_SWIPE_{random.randint(0, 9999)}')
+        except Exception as e:
+            logger.warning(f'Swipe with configured control failed ({e}), fallback to adb')
+            self.device.swipe_adb(p1, p2, duration=2)
         self.device.click_record_clear()
         time.sleep(2)
 
