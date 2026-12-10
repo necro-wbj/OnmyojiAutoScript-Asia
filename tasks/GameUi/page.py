@@ -54,7 +54,10 @@ page_login = Page(G.I_CHECK_LOGIN_FORM)
 page_main = Page(G.I_CHECK_MAIN)
 page_main.additional = [G.I_AD_CLOSE_RED, G.I_BACK_FRIENDS, RestartAssets.I_CANCEL_BATTLE,
                         G.I_BACK_Y, G.I_DLC_CLOSE, G.I_BACK_YOLLOW,
-                        RestartAssets.I_LOGIN_SCROOLL_CLOSE]
+                        RestartAssets.I_LOGIN_SCROOLL_CLOSE,
+                        # 庭院「装饰性缩放特写」子画面与page_main共用左上角图标簇，PAGE_CHECK_MAIN会误判；
+                        # 此处缺少式神录入口时点击返回，离开该子画面
+                        [G.I_MAIN_GOTO_SHIKIGAMI_RECORDS, G.C_MAIN_DECORATIVE_VIEW_BACK, True]]
 # 召唤summon
 page_summon = Page(G.I_CHECK_SUMMON)
 page_summon.link(button=G.I_SUMMON_GOTO_MAIN, destination=page_main)

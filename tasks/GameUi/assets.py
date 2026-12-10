@@ -36,6 +36,11 @@ class GameUiAssets:
 	I_RECORDS_CLOSE = RuleImage(roi_front=(914,143,30,30), roi_back=(914,143,30,30), threshold=0.7, method="Template matching", file="./tasks/GameUi/additional/additional_records_close.png")
 
 
+	# Click Rule Assets
+	# 庭院「装饰性缩放特写」子画面与page_main共用左上角图标，缺少式神录入口时点击此处返回真正的page_main 
+	C_MAIN_DECORATIVE_VIEW_BACK = RuleClick(roi_front=(32,37,54,52), roi_back=(32,37,54,52), name="main_decorative_view_back")
+
+
 	# Image Rule Assets
 	# description 
 	I_CHECK_MAIN = RuleImage(roi_front=(807,108,76,45), roi_back=(49,98,1033,61), threshold=0.8, method="Template matching", file="./tasks/GameUi/page/page_check_main.png")

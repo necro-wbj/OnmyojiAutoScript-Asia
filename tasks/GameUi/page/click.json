@@ -1,0 +1,8 @@
+[
+  {
+    "itemName": "main_decorative_view_back",
+    "roiFront": "32,37,54,52",
+    "roiBack": "32,37,54,52",
+    "description": "庭院「装饰性缩放特写」子画面与page_main共用左上角图标，缺少式神录入口时点击此处返回真正的page_main"
+  }
+]
