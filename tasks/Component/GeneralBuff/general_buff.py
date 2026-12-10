@@ -11,30 +11,40 @@ from module.atom.ocr import RuleOcr
 from module.atom.image import RuleImage
 from tasks.base_task import BaseTask
 from module.logger import logger
+from module.base.timer import Timer
 
 
 class GeneralBuff(BaseTask, GeneralBuffAssets):
 
-    def open_buff(self):
+    def open_buff(self) -> bool:
         """
         打开buff的总界面
-        :return:
+        :return: 是否成功打开（I_BUFF_1 偵測不到或逾時時回傳 False，呼叫端應跳過本次加成設定）
         """
         logger.info('Open buff')
+        timer = Timer(10).start()
         while 1:
             self.screenshot()
             if self.appear(self.I_CLOUD):
                 break
+            if timer.reached():
+                logger.warning('Open buff timeout, I_BUFF_1 not found, skip buff this time')
+                return False
             if self.appear_then_click(self.I_BUFF_1, interval=2):
                 continue
 
         check_image = self.I_AWAKE
+        timer = Timer(10).start()
         while 1:
             self.screenshot()
             if self.appear(check_image):
                 break
+            if timer.reached():
+                logger.warning('Scroll to awake buff timeout, skip scrolling')
+                break
 
             self.swipe(self.S_BUFF_UP, interval=2)
+        return True
 
     def close_buff(self):
         """
@@ -133,7 +143,7 @@ class GeneralBuff(BaseTask, GeneralBuffAssets):
             area = self.get_area(self.O_EXP_50)
             if not area:
                 logger.warning('No exp 50 buff')
-                continue
+                return None
             self.set_switch_area(area)
 
             if not self.appear(self.I_OPEN_YELLOW) and not self.appear(self.I_CLOSE_RED):
@@ -161,7 +171,7 @@ class GeneralBuff(BaseTask, GeneralBuffAssets):
             area = self.get_area(self.O_EXP_100)
             if not area:
                 logger.warning('No exp 100 buff')
-                continue
+                return None
             self.set_switch_area(area)
 
             if not self.appear(self.I_OPEN_YELLOW) and not self.appear(self.I_CLOSE_RED):
