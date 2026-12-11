@@ -87,7 +87,7 @@ FluWindow {
             nav_view.setCurrentIndex(0)
             items.addFluPaneItems()
 
-            notity.open()
+//            notity.open()
         }
     }
     Component.onCompleted:{
