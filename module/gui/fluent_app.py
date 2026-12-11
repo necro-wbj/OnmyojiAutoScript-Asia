@@ -3,6 +3,7 @@
 # github https://github.com/runhey
 import sys
 import os
+import ctypes
 
 from PySide6.QtGui import QGuiApplication, QIcon
 from PySide6.QtQml import QQmlApplicationEngine, qmlRegisterType
@@ -47,10 +48,30 @@ class FluentApp():
 
     @classmethod
     def run(cls):
+        cls._preload_fluentui_plugin()
         FluentApp.engine.load(os.fspath(Path(get_work_path() / 'module' / 'gui' / 'qml' / 'app.qml')))
         if not FluentApp.engine.rootObjects():
             sys.exit(-1)
         sys.exit(FluentApp.app.exec())
+
+    @classmethod
+    def _preload_fluentui_plugin(cls):
+        """
+        Qt 的 QML 外掛載入器在 Windows 上找不到 os.add_dll_directory() 註冊的
+        搜尋路徑,導致 fluentuiplugin.dll 連不到同在 PySide6 目錄下的 Qt6*.dll,
+        報「找不到指定的模組」,app.qml 整個載入失敗(rootObjects 為空)。
+        這裡先用 ctypes(走新版 DLL 搜尋語意,吃得到 add_dll_directory)把它
+        載進行程,Qt 之後再載入同一個檔案時會直接命中已載入的模組。
+        """
+        if sys.platform != 'win32':
+            return
+        plugin = Path(__file__).resolve().parent / 'FluentUI' / 'fluentuiplugin.dll'
+        if not plugin.exists():
+            return
+        try:
+            ctypes.WinDLL(os.fspath(plugin))
+        except OSError as e:
+            logger.warning(f'Preload fluentuiplugin.dll failed: {e}')
 
     @classmethod
     def set_context_property(cls, context, name: str) -> None:
