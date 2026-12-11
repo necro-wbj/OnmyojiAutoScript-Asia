@@ -145,6 +145,7 @@ class ScriptTask(GameUi, WeeklyTriflesAssets, RestartAssets):
 
         # 一路进去
         obtained = False
+        close_red_count = 0
         while 1:
             self.screenshot()
             if self.appear(self.I_WT_AB_WECHAT):
@@ -152,6 +153,17 @@ class ScriptTask(GameUi, WeeklyTriflesAssets, RestartAssets):
             if self.appear(self.I_WT_NO_DAY):
                 obtained = True
                 break
+            if self.appear(self.I_WT_CLOSE_RED):
+                # 點到已選擇(非未選擇)的地鬼會直接進入挑戰詳情頁而非分享畫面,
+                # 關掉它返回地鬼列表重試,避免卡在詳情頁導致 GameStuckError
+                close_red_count += 1
+                if close_red_count >= 3:
+                    logger.warning('Area boss selected but not fought yet, skip sharing this week')
+                    obtained = True
+                    self.click(self.I_WT_CLOSE_RED, interval=1)
+                    break
+                self.click(self.I_WT_CLOSE_RED, interval=1)
+                continue
             if self.appear_then_click(self.I_WT_SHARE_AB, interval=1):
                 continue
             # 只有在地鬼列表（看得到今日挑战）才点选，避免在其他画面盲点

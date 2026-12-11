@@ -30,6 +30,8 @@ class WeeklyTriflesAssets:
 	I_WT_LIST_OPEN = RuleImage(roi_front=(130,355,28,90), roi_back=(130,355,28,90), threshold=0.8, method="Template matching", file="./tasks/WeeklyTrifles/area_boss/area_boss_wt_list_open.png")
 	# 今日挑战列表已收合（地图底色） 
 	I_WT_LIST_CLOSE = RuleImage(roi_front=(130,355,28,90), roi_back=(130,355,28,90), threshold=0.8, method="Template matching", file="./tasks/WeeklyTrifles/area_boss/area_boss_wt_list_close.png")
+	# 已選擇地鬼的挑戰詳情頁右上角關閉
+	I_WT_CLOSE_RED = RuleImage(roi_front=(1194,24,38,37), roi_back=(1194,24,38,37), threshold=0.8, method="Template matching", file="./tasks/WeeklyTrifles/area_boss/area_boss_wt_close_red.png")
 
 
 	# Image Rule Assets

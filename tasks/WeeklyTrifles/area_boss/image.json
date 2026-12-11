@@ -61,5 +61,14 @@
     "method": "Template matching",
     "threshold": 0.8,
     "description": "今日挑战列表已收合（地图底色）"
+  },
+  {
+    "itemName": "wt_close_red",
+    "imageName": "area_boss_wt_close_red.png",
+    "roiFront": "1194,24,38,37",
+    "roiBack": "1194,24,38,37",
+    "method": "Template matching",
+    "threshold": 0.8,
+    "description": "已選擇地鬼的挑戰詳情頁右上角關閉"
   }
 ]
