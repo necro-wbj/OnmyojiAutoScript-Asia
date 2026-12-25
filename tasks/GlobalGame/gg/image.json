@@ -2,8 +2,8 @@
   {
     "itemName": "g_accept",
     "imageName": "gg_g_accept.png",
-    "roiFront": "830,407,56,46",
-    "roiBack": "798,369,117,110",
+    "roiFront": "836,459,73,74",
+    "roiBack": "800,425,150,140",
     "method": "Template matching",
     "threshold": 0.8,
     "description": "接受"
@@ -11,8 +11,8 @@
   {
     "itemName": "g_reject",
     "imageName": "gg_g_reject.png",
-    "roiFront": "832,508,53,51",
-    "roiBack": "808,480,108,101",
+    "roiFront": "836,550,73,74",
+    "roiBack": "800,516,150,140",
     "method": "Template matching",
     "threshold": 0.8,
     "description": "拒绝"

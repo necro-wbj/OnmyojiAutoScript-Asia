@@ -97,6 +97,7 @@ class ScriptTask(WQExplore, SecretScriptTask, WantedQuestsAssets):
                 continue
             if re == -2:
                 logger.info("only completed wanted quests remained")
+                self.untrace_all_when_done()
                 break
             if re == -1:
                 error_count += 1
@@ -317,7 +318,7 @@ class ScriptTask(WQExplore, SecretScriptTask, WantedQuestsAssets):
             # 防止点击后界面来不及刷新
             sleep(1.5)
         # 关闭单个任务的追踪界面
-        self.ui_click_until_smt_disappear(self.C_WQ_TRACE_ONE_CLOSE, stop=self.I_WQ_TRACE_ONE_CHECK_OPENED,
+        self.ui_click_until_smt_disappear(self.I_UI_BACK_RED, stop=self.I_WQ_TRACE_ONE_CHECK_OPENED,
                                           interval=1.5)
 
     def execute_mission(self, ocr, num_want: int, num_challenge: int):
@@ -402,9 +403,11 @@ class ScriptTask(WQExplore, SecretScriptTask, WantedQuestsAssets):
         logger.hr('Start wanted quests')
         while 1:
             self.screenshot()
-            if self.appear(self.I_TRACE_TRUE):
+            if self.appear(self.I_GOTO_1):
                 logger.info('Trace page detected, stop clicking wanted entry')
                 break
+            if self.appear(self.I_TRACE_DISABLE) and self.untrace_if_self_done():
+                return False
             if not self.is_wq_remained():
                 logger.warning('is_wq_remained=False before trace page appears, stop clicking wanted entry')
                 break
@@ -891,8 +894,65 @@ class ScriptTask(WQExplore, SecretScriptTask, WantedQuestsAssets):
         return -1, -1, -1, [0, 0, 0, 0]
 
     def is_wq_remained(self):
-        # 检测是否还存在任务
-        return self.appear(self.O_WQ_WANTED)
+        # 检测是否还存在任务; 刚进探索页的过渡画面 OCR 会空, 重截图再判几次避免提前放弃
+        if self.appear(self.O_WQ_WANTED):
+            return True
+        for _ in range(3):
+            sleep(1)
+            self.screenshot()
+            if self.appear(self.O_WQ_WANTED):
+                return True
+        return False
+
+    def untrace_if_self_done(self) -> bool:
+        """
+        追踪详情页里"自己"那行进度已满(好友那行不算), 点取消追踪
+        :return: 已点取消追踪返回 True
+        """
+        roi = (640, 160, 520, 230)  # 详情页右侧的进度区, 面板/探索页读不到"己"字
+        rule = RuleOcr(roi=roi, area=roi, mode='Full', method='Default', keyword='', name='wq_detail_progress')
+        texts = [item.ocr_text for item in rule.detect_and_ocr(self.device.image)]
+        for index, text in enumerate(texts):
+            if '己' not in text and '已' not in text:
+                continue
+            # 进度在"自己"这行之后紧跟着的第一个 n/m
+            for follow in texts[index + 1:index + 3]:
+                match = re.match(r'^(\d+)/(\d+)$', follow.strip())
+                if match:
+                    if int(match.group(1)) >= int(match.group(2)) > 0:
+                        logger.info(f'Self progress {follow} done, cancel trace')
+                        self.ui_click_until_disappear(self.I_TRACE_DISABLE, interval=1.5)
+                        return True
+                    return False
+        return False
+
+    def untrace_all_when_done(self):
+        """
+        自己这边的悬赏都打完了, 回庭院开悬赏面板, 追踪还开着就点取消追踪; 失败不影响任务结束
+        """
+        try:
+            self.ui_get_current_page()
+            self.ui_goto(page_main)
+            timer = Timer(20).start()
+            while 1:
+                self.screenshot()
+                if self.appear(self.I_TRACE_ENABLE):
+                    logger.info('Trace already off')
+                    break
+                if self.appear(self.I_TRACE_DISABLE):
+                    logger.info('Cancel trace')
+                    self.ui_click_until_disappear(self.I_TRACE_DISABLE, interval=1.5)
+                    break
+                if self.appear_then_click(self.I_WQ_SEAL, interval=1):
+                    continue
+                if self.appear_then_click(self.I_WQ_DONE, interval=1):
+                    continue
+                if timer.reached():
+                    logger.warning('Cannot find trace button, skip cancel trace')
+                    break
+            self.ui_click_until_disappear(self.I_UI_BACK_RED)
+        except Exception as e:
+            logger.warning(f'Cancel trace failed: {e}')
 
 
 

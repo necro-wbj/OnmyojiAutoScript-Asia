@@ -12,7 +12,7 @@
     "itemName": "wq_done",
     "imageName": "wq_wq_done.png",
     "roiFront": "248,183,37,39",
-    "roiBack": "107,147,570,389",
+    "roiBack": "63,134,624,401",
     "method": "Template matching",
     "threshold": 0.8,
     "description": "勾号"
@@ -20,8 +20,8 @@
   {
     "itemName": "trace_enable",
     "imageName": "wq_trace_enable.png",
-    "roiFront": "1097,588,101,70",
-    "roiBack": "1097,588,101,70",
+    "roiFront": "1150,586,94,104",
+    "roiBack": "1125,536,150,180",
     "method": "Template matching",
     "threshold": 0.8,
     "description": "一键追踪"
@@ -29,8 +29,8 @@
   {
     "itemName": "trace_disable",
     "imageName": "wq_trace_disable.png",
-    "roiFront": "1091,586,108,70",
-    "roiBack": "1091,586,108,70",
+    "roiFront": "1150,586,94,104",
+    "roiBack": "1125,536,150,180",
     "method": "Template matching",
     "threshold": 0.8,
     "description": "取消追踪"
@@ -39,7 +39,7 @@
     "itemName": "wq_box",
     "imageName": "wq_wq_box.png",
     "roiFront": "48,187,43,38",
-    "roiBack": "20,137,100,397",
+    "roiBack": "12,78,108,496",
     "method": "Template matching",
     "threshold": 0.7,
     "description": "奖励宝箱"
@@ -47,8 +47,8 @@
   {
     "itemName": "trace_true",
     "imageName": "wq_trace_true.png",
-    "roiFront": "173,187,28,29",
-    "roiBack": "173,187,28,29",
+    "roiFront": "1148,571,77,69",
+    "roiBack": "1035,502,245,213",
     "method": "Template matching",
     "threshold": 0.8,
     "description": "小号追踪"
@@ -56,8 +56,8 @@
   {
     "itemName": "trace_false",
     "imageName": "wq_trace_false.png",
-    "roiFront": "170,186,31,32",
-    "roiBack": "170,186,31,32",
+    "roiFront": "1152,569,83,79",
+    "roiBack": "1051,481,229,239",
     "method": "Template matching",
     "threshold": 0.8,
     "description": "小号不追踪"
@@ -65,53 +65,44 @@
   {
     "itemName": "goto_1",
     "imageName": "wq_goto_1.png",
-    "roiFront": "978,234,87,45",
-    "roiBack": "978,234,87,60",
+    "roiFront": "1075,287,62,29",
+    "roiBack": "1054,266,99,70",
     "method": "Template matching",
-    "threshold": 0.75,
+    "threshold": 0.8,
     "description": "description"
   },
   {
     "itemName": "goto_2",
     "imageName": "wq_goto_2.png",
-    "roiFront": "979,305,88,43",
-    "roiBack": "979,305,88,58",
+    "roiFront": "1074,363,60,31",
+    "roiBack": "1055,341,99,71",
     "method": "Template matching",
-    "threshold": 0.75,
+    "threshold": 0.8,
     "description": "description"
   },
   {
     "itemName": "goto_3",
     "imageName": "wq_goto_3.png",
-    "roiFront": "979,373,88,47",
-    "roiBack": "979,373,88,62",
+    "roiFront": "1074,439,56,29",
+    "roiBack": "1053,417,101,73",
     "method": "Template matching",
-    "threshold": 0.75,
+    "threshold": 0.8,
     "description": "description"
   },
   {
     "itemName": "goto_4",
     "imageName": "wq_goto_4.png",
-    "roiFront": "979,447,87,42",
-    "roiBack": "979,447,87,57",
-    "method": "Template matching",
-    "threshold": 0.75,
-    "description": "description"
-  },
-  {
-    "itemName": "wq_check_task",
-    "imageName": "wq_wq_check_task.png",
-    "roiFront": "110,188,21,77",
-    "roiBack": "110,188,41,459",
+    "roiFront": "1078,516,55,27",
+    "roiBack": "1054,488,100,76",
     "method": "Template matching",
     "threshold": 0.8,
-    "description": "判断是否还有任务"
+    "description": "description"
   },
   {
     "itemName": "wq_trace_one_enable",
     "imageName": "wq_trace_one_enable.png",
-    "roiFront": "160,175,120,60",
-    "roiBack": "160,175,120,60",
+    "roiFront": "1150,570,79,75",
+    "roiBack": "1047,500,233,220",
     "method": "Template matching",
     "threshold": 0.8,
     "description": "庭院悬赏任务界面 单个任务点开后 左上角是否追踪"
@@ -119,8 +110,8 @@
   {
     "itemName": "wq_trace_one_disable",
     "imageName": "wq_trace_one_disable.png",
-    "roiFront": "160,175,120,60",
-    "roiBack": "160,175,120,60",
+    "roiFront": "1156,570,77,67",
+    "roiBack": "1055,488,225,232",
     "method": "Template matching",
     "threshold": 0.8,
     "description": "庭院悬赏任务界面 单个任务点开后 左上角是否追踪"
@@ -128,8 +119,8 @@
   {
     "itemName": "wq_trace_one_check_opened",
     "imageName": "wq_trace_one_check_opened.png",
-    "roiFront": "510,175,210,60",
-    "roiBack": "510,175,210,60",
+    "roiFront": "778,166,52,29",
+    "roiBack": "582,147,431,110",
     "method": "Template matching",
     "threshold": 0.8,
     "description": "庭院悬赏任务界面 单个任务点开后的界面 是否打开的 标志"
@@ -137,19 +128,10 @@
   {
     "itemName": "wq_trace_one_realworld",
     "imageName": "wq_trace_one_realworld.png",
-    "roiFront": "850,470,180,180",
-    "roiBack": "850,470,180,180",
+    "roiFront": "1173,579,51,54",
+    "roiBack": "1037,517,243,203",
     "method": "Template matching",
     "threshold": 0.8,
     "description": "庭院悬赏任务界面 单个任务点开后的界面 是否为现世任务标志"
-  },
-  {
-    "itemName": "wq_list_top_bottom_check",
-    "imageName": "wq_list_top_bottom_check.png",
-    "roiFront": "120,125,25,425",
-    "roiBack": "120,125,25,425",
-    "method": "Template matching",
-    "threshold": 0.8,
-    "description": "探索界面,左侧任务列表右上角右下角标志"
   }
 ]
